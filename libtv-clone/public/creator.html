@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>创作者主页 - LibTV</title>
+<meta name="description" content="LibTV 创作者主页：作品、收藏与画布一键查看。" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/style.css?v=4" />
+</head>
+<body>
+
+<div class="page" id="creatorRoot">
+
+  <header class="hdr">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M13.5 2 4 14h6l-1.5 8L20 10h-6.5z"/></svg></span>
+      <span class="logo-text">Lib<span>TV</span></span>
+    </a>
+    <nav class="hdr-nav">
+      <a href="index.html">创作精选</a>
+      <a href="projects.html">我的项目</a>
+      <a href="arena.html">模型竞技场</a>
+      <a href="creator.html" class="active">创作者</a>
+    </nav>
+    <div class="hdr-right">
+      <button class="btn-member">
+        <svg viewBox="0 0 24 24"><path d="m12 3 3.2 6.3 6.8 1-4.9 4.8 1.2 6.9-6.3-3.3-6.3 3.3 1.2-6.9L2 10.3l6.8-1z"/></svg>
+        开通会员
+      </button>
+      <button class="btn-signup">注册 / 登录</button>
+    </div>
+  </header>
+
+  <div class="profile-cover">
+    <img src="https://libtv-res.liblib.art/upload-images/e3babff6d1484ad1aa25b9bcd8e45640/efc394a0bce94c1cb9852b0b9d5914ecaad80660.png?x-oss-process=image/resize,w_1200,m_lfit/format,webp" alt="主页封面" />
+  </div>
+
+  <div class="profile-head">
+    <img class="profile-avatar" id="cAvatar" src="" alt="" />
+    <div class="profile-id">
+      <h1 id="cName">创作者</h1>
+      <div class="p-sub" id="cDesc">LibTV 创作者</div>
+    </div>
+    <div class="profile-actions">
+      <button class="btn-secondary">私信</button>
+      <button class="follow-btn" id="followBtn">关注</button>
+    </div>
+  </div>
+
+  <div class="profile-stats">
+    <div class="ps"><b id="cWorks">0</b><span>作品</span></div>
+    <div class="ps"><b id="cLikes">0</b><span>获赞</span></div>
+    <div class="ps"><b id="cFans">0</b><span>粉丝</span></div>
+    <div class="ps"><b>37</b><span>画布</span></div>
+  </div>
+
+  <div class="tabs" style="margin-top:6px">
+    <button class="tab active">作品</button>
+    <button class="tab">画布</button>
+    <button class="tab">喜欢</button>
+    <button class="tab">合集</button>
+  </div>
+
+  <div class="grid" id="creatorGrid"></div>
+</div>
+
+<script src="assets/js/api.js?v=4"></script>
+<script src="assets/js/render.js?v=4"></script>
+<script src="assets/js/app.js?v=4"></script>
+</body>
+</html>

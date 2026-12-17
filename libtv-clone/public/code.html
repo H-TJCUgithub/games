@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>代码成片 - LibTV</title>
+<meta name="description" content="LibTV · 用代码描述镜头，一键渲染成片。" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/style.css?v=4" />
+</head>
+<body>
+
+<div class="page">
+
+  <header class="hdr">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M13.5 2 4 14h6l-1.5 8L20 10h-6.5z"/></svg></span>
+      <span class="logo-text">Lib<span>TV</span></span>
+    </a>
+    <nav class="hdr-nav">
+      <a href="index.html">创作精选</a>
+      <a href="projects.html">我的项目</a>
+      <a href="arena.html">模型竞技场</a>
+      <a href="creator.html">创作者</a>
+    </nav>
+    <div class="hdr-right">
+      <button class="btn-member">
+        <svg viewBox="0 0 24 24"><path d="m12 3 3.2 6.3 6.8 1-4.9 4.8 1.2 6.9-6.3-3.3-6.3 3.3 1.2-6.9L2 10.3l6.8-1z"/></svg>
+        开通会员
+      </button>
+      <button class="btn-signup">注册 / 登录</button>
+    </div>
+  </header>
+
+  <div class="page-hero" style="border-bottom:0;padding-bottom:12px">
+    <div class="ph-text">
+      <h1 id="codeTitle">代码成片</h1>
+      <p>用 JSON 描述镜头、运镜与调色，Agent 自动补齐参数并提交渲染队列。支持 3D 动画、长片分段与批量出片。</p>
+    </div>
+    <div class="ph-actions">
+      <button class="btn-secondary">导入脚本</button>
+      <a class="btn-primary" href="workspace.html">在画布中打开</a>
+    </div>
+  </div>
+
+  <div class="code-shell">
+    <div class="code-pane">
+      <div class="code-tabs">
+        <button class="code-tab active">storyboard.json</button>
+        <button class="code-tab">grade.ts</button>
+        <button class="code-tab">render.config</button>
+        <span class="lang">JSON · UTF-8</span>
+      </div>
+      <pre class="code-view" id="codeView"></pre>
+      <div class="code-log" id="codeLog">
+        <div class="dim">› 等待渲染指令 …</div>
+      </div>
+    </div>
+
+    <aside class="render-pane">
+      <div class="render-preview" id="renderPreview">
+        <img src="https://libtv-res.liblib.art/upload-images/b0830024184d4571b6c82f49eb67ac14/223c15c972d72a77330e1abc8d66c431dce3042e.jpg?x-oss-process=image/resize,w_900,m_lfit/format,webp" alt="成片预览" />
+        <span class="rp-tag" id="renderPercent">未渲染</span>
+        <span class="rp-state" id="renderState">点击下方「开始渲染」</span>
+      </div>
+
+      <div class="timeline-mini">
+        <div class="tl-row"><span class="tl-name">视频</span>
+          <div class="tl-track">
+            <span class="tl-clip" style="left:0;width:24%">01</span>
+            <span class="tl-clip" style="left:25%;width:24%">02</span>
+            <span class="tl-clip" style="left:50%;width:24%">03</span>
+            <span class="tl-clip" style="left:75%;width:24%">04</span>
+          </div>
+        </div>
+        <div class="tl-row"><span class="tl-name">音频</span>
+          <div class="tl-track">
+            <span class="tl-clip alt" style="left:0;width:64%">seedaudio</span>
+          </div>
+        </div>
+        <div class="tl-row"><span class="tl-name">字幕</span>
+          <div class="tl-track">
+            <span class="tl-clip" style="left:8%;width:30%">对白 A</span>
+            <span class="tl-clip" style="left:52%;width:32%">对白 B</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="render-stats">
+        <div class="rs">总时长<b>20.0s</b></div>
+        <div class="rs">分辨率<b>1920×1080</b></div>
+        <div class="rs">帧率<b>24 fps</b></div>
+        <div class="rs">预计消耗<b>96 积分</b></div>
+      </div>
+
+      <div class="render-bar"><i id="renderBar"></i></div>
+      <button class="gen-btn" id="renderBtn">开始渲染</button>
+      <div class="render-actions">
+        <button id="saveRender" disabled>下载视频</button>
+        <button id="publishRender" disabled>发布到精选</button>
+      </div>
+      <div class="publish-fields">
+        <input id="publishTitle" placeholder="作品标题（默认取项目名）" />
+        <select id="publishTag">
+          <option>精选画布</option>
+          <option>专业影视</option>
+          <option>商业广告</option>
+          <option>动漫游戏</option>
+          <option>教学教程</option>
+          <option>教育生活</option>
+        </select>
+      </div>
+      <p style="margin:0;font-size:11px;line-height:1.7;color:var(--text-3)">渲染在你的浏览器内完成并生成真实 WebM 文件，可下载或发布；发布后作品可在详情页直接播放。</p>
+    </aside>
+  </div>
+</div>
+
+<script src="assets/js/api.js?v=4"></script>
+<script src="assets/js/render.js?v=4"></script>
+<script src="assets/js/app.js?v=4"></script>
+</body>
+</html>

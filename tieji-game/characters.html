@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>铁骑 · 角色展示（游戏内模型）</title>
+<meta name="description" content="铁骑四职业游戏内角色模型：真实网格、骨骼动画、武器挂点。" />
+<style>
+  :root{
+    --bg:#0b0e12; --panel:rgba(15,19,25,.82); --line:rgba(190,150,90,.22);
+    --gold:#d8a24a; --txt:#e8e2d6; --dim:#8f97a2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:radial-gradient(120% 90% at 50% 0%,#1b2430 0%,#0b0e12 55%,#06080b 100%);
+    color:var(--txt);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    overflow:hidden;
+  }
+  #stage{position:fixed;inset:0}
+  canvas{display:block;width:100%;height:100%}
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:10;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 26px;pointer-events:none;
+  }
+  header .brand{display:flex;align-items:center;gap:12px;pointer-events:auto}
+  .mark{
+    width:38px;height:38px;display:grid;place-items:center;border-radius:9px;
+    background:linear-gradient(150deg,#7a2c22,#3a1512);border:1px solid rgba(216,162,74,.45);
+    font-weight:700;color:#f0d9a8;font-size:18px;
+  }
+  h1{font-size:17px;font-weight:600;letter-spacing:.06em}
+  h1 em{font-style:normal;font-size:11px;color:var(--dim);letter-spacing:.28em;margin-left:8px}
+  header p{font-size:11px;color:var(--dim);margin-top:3px;letter-spacing:.04em}
+  .nav{display:flex;gap:10px;pointer-events:auto}
+  .nav a{
+    color:var(--txt);text-decoration:none;font-size:12.5px;padding:8px 14px;border-radius:8px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);transition:.2s;
+  }
+  .nav a:hover{border-color:rgba(216,162,74,.6);background:rgba(216,162,74,.12)}
+
+  #tabs{
+    position:fixed;top:92px;left:50%;transform:translateX(-50%);z-index:10;
+    display:flex;gap:6px;padding:5px;border-radius:10px;
+    background:rgba(10,13,18,.72);border:1px solid var(--line);backdrop-filter:blur(6px);
+  }
+  #tabs button{
+    background:none;border:0;color:var(--dim);font-size:12.5px;padding:7px 15px;border-radius:7px;
+    cursor:pointer;font-family:inherit;transition:.18s;
+  }
+  #tabs button:hover{color:var(--txt)}
+  #tabs button.on{background:linear-gradient(180deg,rgba(216,162,74,.9),rgba(160,110,44,.9));color:#20160a;font-weight:600}
+
+  #cards{
+    position:fixed;left:0;right:0;bottom:0;z-index:10;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+    padding:0 26px 22px;max-width:1180px;margin:0 auto;
+  }
+  .card{
+    position:relative;overflow:hidden;border-radius:11px;padding:14px 15px 13px;
+    background:var(--panel);border:1px solid rgba(255,255,255,.07);
+    cursor:pointer;transition:.22s;backdrop-filter:blur(8px);
+  }
+  .card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,var(--gold),transparent);opacity:.35;
+  }
+  .card:hover{transform:translateY(-3px);border-color:rgba(216,162,74,.45)}
+  .card.on{border-color:rgba(216,162,74,.85);box-shadow:0 10px 34px rgba(216,162,74,.16)}
+  .card.on::before{opacity:1}
+  .card h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .card h3 span{
+    font-size:10.5px;color:#20160a;background:var(--gold);border-radius:4px;padding:1px 6px;font-weight:700;
+  }
+  .card .sub{font-size:11px;color:var(--dim);margin:5px 0 9px;letter-spacing:.02em}
+  .card .nums{display:flex;gap:14px;font-size:11px;color:var(--dim)}
+  .card .nums b{color:var(--txt);font-size:12.5px;font-weight:600;margin-left:3px}
+  .card .ops{font-size:11px;line-height:1.6;color:#a3aab4;margin-top:9px;min-height:34px}
+
+  #toolbar{
+    position:fixed;right:26px;bottom:150px;z-index:10;display:flex;flex-direction:column;gap:7px;
+  }
+  #toolbar button{
+    font-family:inherit;font-size:12px;color:var(--txt);cursor:pointer;
+    padding:9px 15px;border-radius:8px;border:1px solid var(--line);
+    background:rgba(12,16,22,.8);transition:.18s;text-align:left;
+  }
+  #toolbar button:hover{border-color:rgba(216,162,74,.65);background:rgba(216,162,74,.13)}
+  #toolbar span{
+    font-size:10.5px;color:var(--dim);letter-spacing:.16em;padding-left:2px;margin-bottom:2px;
+  }
+
+  #loading{
+    position:fixed;inset:0;z-index:30;display:grid;place-items:center;
+    background:#080a0e;transition:opacity .5s;
+  }
+  #loading.done{opacity:0;pointer-events:none}
+  .load-box{text-align:center}
+  .load-bar{width:230px;height:3px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;margin:16px auto 0}
+  .load-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a4a2c,var(--gold));transition:width .25s}
+  .load-txt{font-size:12px;color:var(--dim);letter-spacing:.12em}
+
+  .tip{
+    position:fixed;left:26px;bottom:150px;z-index:10;font-size:11px;color:#6f7783;line-height:1.8;
+  }
+  @media (max-width:900px){
+    #cards{grid-template-columns:repeat(2,1fr);gap:8px;padding:0 12px 12px}
+    #toolbar,.tip{display:none}
+    .card .ops{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<header>
+  <div class="brand">
+    <div class="mark">铁</div>
+    <div>
+      <h1>角色展示<em>IN-GAME MODELS</em></h1>
+      <p>游戏内实际使用的模型 · 骨骼动画 · 武器挂点</p>
+    </div>
+  </div>
+  <div class="nav">
+    <a href="./index.html">进入战场</a>
+    <a href="./art/index.html" target="_blank">资产库</a>
+  </div>
+</header>
+
+<div id="tabs">
+  <button data-focus="all" class="on">全体</button>
+  <button data-focus="vanguard">先锋</button>
+  <button data-focus="cavalry">骠骑</button>
+  <button data-focus="archer">神射</button>
+  <button data-focus="medic">奇行</button>
+</div>
+
+<div id="toolbar">
+  <span>动作演示</span>
+  <button data-clip="idle">待机</button>
+  <button data-clip="attack">出招</button>
+  <button data-clip="run">奔跑</button>
+</div>
+
+<div class="tip">拖拽旋转视角 · 滚轮缩放 · 点击卡片切换角色</div>
+
+<div id="cards"></div>
+
+<div id="loading">
+  <div class="load-box">
+    <div class="load-txt" id="loadTxt">正在载入角色模型</div>
+    <div class="load-bar"><i id="loadFill"></i></div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./assets/js/vendor/three.module.js"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from './assets/js/vendor/loaders/GLTFLoader.js';
+import { clone as cloneSkinned } from './assets/js/vendor/utils/SkeletonUtils.js';
+
+/* ---------------- 数据 ---------------- */
+const CLASSES = {
+  vanguard: {
+    name: '先锋', tag: '重甲', file: 'Knight.glb',
+    gear: ['1H_Sword', 'Round_Shield'], attach: [],
+    weapon: '单手刀 · 圆盾', hp: 140, dmg: 26, speed: 6.2, block: '70%',
+    ops: ['三段连击，第三段伤害 +42%', '正面格挡减伤最高，抗线主力', '亲兵结阵时可形成盾墙']
+  },
+  cavalry: {
+    name: '骠骑', tag: '机动', file: 'Barbarian.glb',
+    gear: ['Barbarian_Round_Shield'], attach: ['sword_1handed.gltf'],
+    weapon: '马刀 · 具装战马', hp: 130, dmg: 34, speed: 9.8, block: '25%',
+    ops: ['高速撞击附加 24 点伤害', '移速全场最高，可绕后切弓手', '转身笨重，别陷进人堆']
+  },
+  archer: {
+    name: '神射', tag: '远程', file: 'Rogue.glb',
+    gear: ['1H_Crossbow'], attach: [],
+    weapon: '弩 · 箭囊', hp: 95, dmg: 20, speed: 6.0, block: '15%',
+    ops: ['远程压制，射程 34 米', '命中造成高伤，暴击 18%', '近身极脆，需前排掩护']
+  },
+  medic: {
+    name: '奇行', tag: '游走', file: 'Mage.glb',
+    gear: [], attach: ['dagger.gltf'],
+    weapon: '短刀 · 药囊', hp: 115, dmg: 18, speed: 6.9, block: '50%',
+    ops: ['短刀快攻，出手间隔最短', '脱战每秒回血 6 点', '适合补位与收割残血']
+  }
+};
+const ORDER = ['vanguard', 'cavalry', 'archer', 'medic'];
+const X_POS = { vanguard: -5.4, cavalry: -1.8, archer: 1.8, medic: 5.4 };
+const GEAR_RE = /sword|shield|crossbow|spellbook|wand|staff/i;
+const ATTACK = { vanguard: '1H_Melee_Attack_Slice_Diagonal', cavalry: '1H_Melee_Attack_Chop', archer: '1H_Ranged_Shoot', medic: '1H_Melee_Attack_Stab' };
+
+/* ---------------- 渲染基础 ---------------- */
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x0a0d11, 26, 60);
+
+const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 200);
+camera.position.set(0, 3.4, 14);
+
+scene.add(new THREE.HemisphereLight(0x9fb4c8, 0x1b1a18, 0.85));
+
+const key = new THREE.DirectionalLight(0xfff0d8, 2.1);
+key.position.set(6, 11, 7);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = -11; key.shadow.camera.right = 11;
+key.shadow.camera.top = 9; key.shadow.camera.bottom = -3;
+key.shadow.camera.far = 40;
+key.shadow.bias = -0.0009;
+scene.add(key);
+
+const rim = new THREE.DirectionalLight(0x6fa8d8, 1.15);
+rim.position.set(-7, 5, -8);
+scene.add(rim);
+
+const warm = new THREE.PointLight(0xffb066, 1.2, 22, 2);
+warm.position.set(0, 2.6, 5.2);
+scene.add(warm);
+
+/* 地台 */
+const floor = new THREE.Mesh(
+  new THREE.CircleGeometry(17, 64),
+  new THREE.MeshStandardMaterial({ color: 0x121820, roughness: 0.96, metalness: 0.02 })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -0.02;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const grid = new THREE.GridHelper(34, 34, 0x2b3742, 0x1b232c);
+grid.position.y = 0.001;
+scene.add(grid);
+
+function buildPodium(x) {
+  const g = new THREE.Group();
+  const base = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.15, 1.22, 0.12, 48),
+    new THREE.MeshStandardMaterial({ color: 0x1d252e, roughness: 0.72, metalness: 0.35 })
+  );
+  base.position.y = 0.06;
+  base.receiveShadow = true;
+  base.castShadow = true;
+  g.add(base);
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(1.16, 0.018, 10, 72),
+    new THREE.MeshStandardMaterial({ color: 0xd8a24a, roughness: 0.35, metalness: 0.8, emissive: 0x3a2408 })
+  );
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = 0.125;
+  g.add(ring);
+  g.position.x = x;
+  scene.add(g);
+  return g;
+}
+
+/* ---------------- 模型加载 ---------------- */
+const loader = new GLTFLoader();
+const models = {};
+const weaponSrc = {};
+let loadedCount = 0;
+const totalJobs = ORDER.length + 1;
+
+const loadFill = document.getElementById('loadFill');
+const loadTxt = document.getElementById('loadTxt');
+
+function progress(label) {
+  loadedCount += 1;
+  if (loadFill) loadFill.style.width = Math.min(100, (loadedCount / totalJobs) * 100) + '%';
+  if (loadTxt) loadTxt.textContent = label;
+}
+
+function prep(root, animations) {
+  root.updateMatrixWorld(true);
+  const bbox = new THREE.Box3().setFromObject(root);
+  const scale = 1.92 / Math.max(0.001, bbox.max.y - bbox.min.y);
+  const holder = new THREE.Group();
+  root.scale.setScalar(scale);
+  root.position.y = -bbox.min.y * scale;
+  holder.add(root);
+  holder.traverse(o => {
+    if (!o.isMesh) return;
+    o.castShadow = true;
+    o.receiveShadow = true;
+    o.frustumCulled = false;
+    if (o.material && o.material.map) o.material.map.encoding = THREE.LinearEncoding;
+  });
+  return { root: holder, animations: animations || [] };
+}
+
+function attachWeapon(inner, file) {
+  const src = weaponSrc[file];
+  if (!src) return;
+  let hand = null;
+  inner.traverse(o => { if (!hand && (o.name === 'handslot.r' || o.name === 'hand.r')) hand = o; });
+  if (!hand) return;
+  const w = src.clone(true);
+  w.traverse(o => {
+    if (!o.isMesh) return;
+    o.castShadow = true;
+    o.frustumCulled = false;
+    if (o.material && o.material.map) o.material.map.encoding = THREE.LinearEncoding;
+  });
+  hand.add(w);
+}
+
+function makeActor(cfg) {
+  const tpl = models[cfg.key];
+  const group = new THREE.Group();
+  const inner = cloneSkinned(tpl.root);
+  group.add(inner);
+
+  inner.traverse(o => {
+    if (!o.isMesh) return;
+    o.castShadow = true;
+    o.receiveShadow = true;
+    o.frustumCulled = false;
+    if (o.material && o.material.map) o.material.map.encoding = THREE.LinearEncoding;
+  });
+  inner.traverse(o => {
+    if (o === inner || !GEAR_RE.test(o.name || '')) return;
+    if (cfg.gear.indexOf(o.name) >= 0) return;
+    o.visible = false;
+  });
+  cfg.attach.forEach(f => attachWeapon(inner, f));
+
+  const mixer = new THREE.AnimationMixer(inner);
+  const clips = {};
+  tpl.animations.forEach(c => { clips[c.name] = c; });
+  const actions = {};
+  let current = '';
+  function play(name, opts = {}) {
+    if (!clips[name]) return;
+    if (!opts.force && current === name) return;
+    const next = actions[name] || (actions[name] = mixer.clipAction(clips[name]));
+    const prev = actions[current];
+    next.reset();
+    next.setLoop(opts.once ? THREE.LoopOnce : THREE.LoopRepeat, opts.once ? 1 : Infinity);
+    next.clampWhenFinished = !!opts.once;
+    next.timeScale = opts.speed || 1;
+    next.setEffectiveWeight(1);
+    next.play();
+    if (prev && prev !== next) next.crossFadeFrom(prev, 0.2, false);
+    current = name;
+  }
+  play('Idle');
+
+  group.position.set(X_POS[cfg.key], 0.12, 0);
+  scene.add(group);
+  return { key: cfg.key, group, inner, mixer, play, clips, spin: 0 };
+}
+
+/* ---------------- UI ---------------- */
+const cardBox = document.getElementById('cards');
+cardBox.innerHTML = ORDER.map(k => {
+  const c = CLASSES[k];
+  return `<div class="card" data-key="${k}">
+    <h3>${c.name}<span>${c.tag}</span></h3>
+    <div class="sub">${c.weapon}</div>
+    <div class="nums">
+      <span>生命<b>${c.hp}</b></span>
+      <span>伤害<b>${c.dmg}</b></span>
+      <span>移速<b>${c.speed}</b></span>
+      <span>格挡<b>${c.block}</b></span>
+    </div>
+    <div class="ops">${c.ops.join('<br>')}</div>
+  </div>`;
+}).join('');
+
+let actors = [];
+let focused = 'all';
+
+const view = {
+  target: new THREE.Vector3(0, 1.05, 0),
+  want: new THREE.Vector3(0, 1.05, 0),
+  dist: 13.5,
+  wantDist: 13.5,
+  yaw: 0,
+  pitch: 0.16,
+  orbit: 0
+};
+
+function focusOn(k) {
+  focused = k;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.focus === k));
+  document.querySelectorAll('.card').forEach(c => c.classList.toggle('on', c.dataset.key === k));
+  if (k === 'all') {
+    view.want.set(0, 1.05, 0);
+    view.wantDist = 13.5;
+  } else {
+    view.want.set(X_POS[k], 1.02, 0);
+    view.wantDist = 4.6;
+  }
+}
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-focus]');
+  if (b) focusOn(b.dataset.focus);
+});
+cardBox.addEventListener('click', e => {
+  const c = e.target.closest('[data-key]');
+  if (c) focusOn(c.dataset.key);
+});
+document.getElementById('toolbar').addEventListener('click', e => {
+  const b = e.target.closest('[data-clip]');
+  if (!b) return;
+  const clip = b.dataset.clip;
+  actors.forEach(a => {
+    if (focused !== 'all' && a.key !== focused) return;
+    if (clip === 'idle') a.play('Idle', { force: true });
+    else if (clip === 'run') a.play('Running_A', { force: true });
+    else a.play(ATTACK[a.key] || '1H_Melee_Attack_Chop', { once: true, force: true, speed: 1.15 });
+  });
+});
+
+/* 拖拽 / 滚轮 */
+let dragging = false;
+let lastX = 0;
+renderer.domElement.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; });
+window.addEventListener('pointerup', () => { dragging = false; });
+window.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  view.orbit += (e.clientX - lastX) * 0.006;
+  lastX = e.clientX;
+});
+renderer.domElement.addEventListener('wheel', e => {
+  e.preventDefault();
+  view.wantDist = Math.max(3.2, Math.min(22, view.wantDist + e.deltaY * 0.006));
+}, { passive: false });
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+/* ---------------- 载入 ---------------- */
+loader.load('assets/models/weapons/sword_1handed.gltf', g => {
+  weaponSrc['sword_1handed.gltf'] = g.scene;
+  progress('武器已就绪');
+}, undefined, () => progress('武器加载失败'));
+
+let doneCount = 0;
+ORDER.forEach(k => {
+  loader.load('assets/models/' + CLASSES[k].file, gltf => {
+    models[k] = prep(gltf.scene, gltf.animations);
+    models[k].key = k;
+    doneCount += 1;
+    progress('已载入 ' + doneCount + ' / ' + ORDER.length + ' 套角色');
+    if (doneCount === ORDER.length) start();
+  }, undefined, () => {
+    doneCount += 1;
+    if (doneCount === ORDER.length) start();
+  });
+});
+
+function start() {
+  actors = ORDER.filter(k => models[k]).map(k => {
+    const cfg = Object.assign({ key: k }, CLASSES[k]);
+    buildPodium(X_POS[k]);
+    return makeActor(cfg);
+  });
+  focusOn('all');
+  const box = document.getElementById('loading');
+  if (box) { box.classList.add('done'); setTimeout(() => box.remove(), 600); }
+}
+
+/* ---------------- 主循环 ---------------- */
+const clock = new THREE.Clock();
+function loop() {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, clock.getDelta());
+
+  actors.forEach(a => {
+    a.spin += dt * 0.3;
+    a.group.rotation.y = Math.PI + a.spin;
+    a.mixer.update(dt);
+  });
+
+  view.target.lerp(view.want, Math.min(1, dt * 4));
+  view.dist += (view.wantDist - view.dist) * Math.min(1, dt * 4);
+
+  const yaw = view.orbit;
+  const cx = view.target.x + Math.sin(yaw) * view.dist;
+  const cz = view.target.z + Math.cos(yaw) * view.dist;
+  const cy = view.target.y + view.dist * 0.22 + 0.9;
+  camera.position.lerp(new THREE.Vector3(cx, cy, cz), Math.min(1, dt * 6));
+  camera.lookAt(view.target);
+
+  renderer.render(scene, camera);
+}
+loop();
+</script>
+</body>
+</html>

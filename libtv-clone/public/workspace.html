@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>未命名画布 - LibTV 工作台</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/style.css?v=4" />
+</head>
+<body class="ws-body">
+<div class="ws">
+
+  <!-- 顶部栏 -->
+  <header class="ws-header">
+    <a class="logo" href="index.html" style="height:30px">
+      <span class="logo-mark" style="width:22px;height:22px">
+        <svg viewBox="0 0 24 24"><path d="M13.5 2 4 14h6l-1.5 8L20 10h-6.5z"/></svg>
+      </span>
+      <span class="logo-text" style="font-size:17px">Lib<span>TV</span></span>
+    </a>
+    <div class="ws-title">
+      未命名画布
+      <small>已自动保存</small>
+    </div>
+
+    <div class="ws-center">
+      <button class="active">画布</button>
+      <button>分镜</button>
+      <button>时间线</button>
+    </div>
+
+    <div class="ws-header-right">
+      <span class="pill-ghost" style="height:28px">社区域 · 真实存储</span>
+      <button class="btn-secondary" id="uploadBtn">上传素材</button>
+      <button class="btn-secondary">分享</button>
+      <button class="btn-primary">导出成片</button>
+      <div class="avatar" style="width:28px;height:28px">和</div>
+    </div>
+  </header>
+
+  <div class="ws-main">
+    <!-- 左侧工具栏 -->
+    <div class="rail">
+      <button class="rail-btn active" data-tool="select" title="选择">
+        <svg viewBox="0 0 24 24"><path d="m5 3 6.5 17 2.6-6.4 6.4-2.6z"/></svg>
+      </button>
+      <button class="rail-btn" data-tool="hand" title="抓手">
+        <svg viewBox="0 0 24 24"><path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1V4.5a1.5 1.5 0 0 1 3 0V11m0-.5V6a1.5 1.5 0 0 1 3 0v7.5a6 6 0 0 1-6 6h-.8a5 5 0 0 1-3.7-1.6L5 15.3a1.6 1.6 0 0 1 2.4-2.1L8 14"/></svg>
+      </button>
+      <div class="rail-sep"></div>
+      <button class="rail-btn" data-tool="image" title="图片节点">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17.5 4.5-4.2 3 2.9 3.2-2.6 4.3 3.9"/></svg>
+      </button>
+      <button class="rail-btn" data-tool="video" title="视频节点">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="13" height="13" rx="2.5"/><path d="m16 11 4.5-3v8L16 13z"/></svg>
+      </button>
+      <button class="rail-btn" data-tool="text" title="文本节点">
+        <svg viewBox="0 0 24 24"><path d="M5 6h14M12 6v13M9 19h6"/></svg>
+      </button>
+      <button class="rail-btn" data-tool="audio" title="音频节点">
+        <svg viewBox="0 0 24 24"><path d="M4 14V10M8 17V7M12 20V4M16 17V7M20 14V10"/></svg>
+      </button>
+      <div class="rail-sep"></div>
+      <button class="rail-btn" data-tool="agent" title="Agent 创作">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg>
+      </button>
+      <button class="rail-btn" data-tool="assets" title="素材库">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 4v5"/></svg>
+      </button>
+    </div>
+
+    <!-- 画布 -->
+    <div class="canvas-wrap">
+      <div class="canvas-area" id="canvasArea">
+        <svg class="canvas-links" viewBox="0 0 1100 800" preserveAspectRatio="none">
+          <path d="M320 174 C 350 174, 350 182, 380 182" />
+          <path d="M660 182 C 700 182, 690 327, 720 327" />
+          <path d="M660 471 C 700 471, 690 327, 720 327" />
+        </svg>
+
+        <!-- 提示词节点 -->
+        <div class="node" style="left:56px;top:96px;width:264px">
+          <div class="node-head"><span class="dot"></span>提示词<span class="node-idx">#1</span></div>
+          <div class="node-prompt">
+            雨夜霓虹的重庆街头，一位撑着透明雨伞的少女回眸，<span class="kw">35mm 胶片质感</span>，浅景深，柔光，电影级调色，慢动作。
+          </div>
+          <div class="node-footer">
+            <span class="pill">Kling 4.5</span><span>16:9</span><span>5s</span>
+          </div>
+        </div>
+
+        <!-- 图片节点 -->
+        <div class="node" style="left:380px;top:60px;width:280px">
+          <div class="node-head"><span class="dot"></span>图片 · 分镜 01<span class="node-idx">#2</span></div>
+          <div class="node-media">
+            <img src="https://libtv-res.liblib.art/upload-images/5392c619b74e4010bf591ebff17478ab/5b1ecf2e52b5fb63f32d69101a4475383eeaefc0.png?x-oss-process=image/resize,w_900,m_lfit/format,webp" alt="分镜 01" />
+          </div>
+          <div class="node-caption">雨中的霓虹街景 · <b>角色一致性已锁定</b></div>
+        </div>
+
+        <!-- 视频节点（选中） -->
+        <div class="node selected" style="left:720px;top:210px;width:300px">
+          <div class="node-head"><span class="dot"></span>视频 · 镜头 02<span class="node-idx">#3</span></div>
+          <div class="node-media">
+            <img src="https://libtv-res.liblib.art/upload-images/e32469f1cda3481581e3b1fef896d2a7/76ff5905febe65a2ebfc6facdc65223dd2190f98.png?x-oss-process=image/resize,w_900,m_lfit/format,webp" alt="镜头 02" />
+          </div>
+          <div class="node-footer">
+            <span class="pill">已完成</span><span>5s</span><span>1080p</span><span style="margin-left:auto">18 积分</span>
+          </div>
+        </div>
+
+        <!-- 剧本节点 -->
+        <div class="node" style="left:380px;top:392px;width:280px">
+          <div class="node-head"><span class="dot"></span>剧本 · 第三幕<span class="node-idx">#4</span></div>
+          <div class="node-prompt" style="padding-bottom:4px">
+            <b style="color:#fff;font-weight:500">场景：</b>城市天台，雨停。<br />
+            <b style="color:#fff;font-weight:500">台词：</b>“如果雨一直下，我就一直等你。”<br />
+            <b style="color:#fff;font-weight:500">运镜：</b>环绕 → 推近眼部特写
+          </div>
+          <div class="node-footer"><span class="pill">Agent</span><span>自动拆分 6 个镜头</span></div>
+        </div>
+
+        <!-- 新增节点 -->
+        <button class="node-add" style="left:56px;top:330px">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          添加节点
+        </button>
+      </div>
+
+      <!-- 画布工具条 -->
+      <div class="canvas-toolbar">
+        <button title="缩小">−</button>
+        <button class="zoom" id="zoomLevel">82%</button>
+        <button title="放大">+</button>
+        <span class="divider"></span>
+        <button title="适应画布">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3H3v6M15 3h6v6M21 15v6h-6M3 15v6h6"/></svg>
+        </button>
+        <span class="divider"></span>
+        <button title="撤销">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10h9a5 5 0 0 1 0 10H8"/><path d="m8 6-4 4 4 4"/></svg>
+        </button>
+        <button title="重做">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10h-9a5 5 0 0 0 0 10h5"/><path d="m16 6 4 4-4 4"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 右侧生成面板 -->
+    <div class="panel">
+      <div class="panel-tabs">
+        <button class="panel-tab active">视频生成</button>
+        <button class="panel-tab">图片生成</button>
+        <button class="panel-tab">音频</button>
+      </div>
+
+      <div class="panel-body">
+        <div>
+          <div class="field-label"><span>提示词</span><span class="hint">0 / 2000</span></div>
+          <textarea class="textarea" id="wsPrompt" placeholder="描述你想要的画面、运镜与情绪，Agent 会自动补全镜头语言"></textarea>
+        </div>
+
+        <div>
+          <div class="field-label"><span>模型</span></div>
+          <button class="select">
+            <span class="tag-mini">SOTA</span>
+            Kling 4.5 Preview
+            <span class="chev">▾</span>
+          </button>
+        </div>
+
+        <div>
+          <div class="field-label"><span>画面比例</span></div>
+          <div class="chip-group">
+            <button class="chip active">16:9</button>
+            <button class="chip">9:16</button>
+            <button class="chip">1:1</button>
+            <button class="chip">4:3</button>
+            <button class="chip">21:9</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-label"><span>时长</span></div>
+          <div class="chip-group">
+            <button class="chip">3s</button>
+            <button class="chip active">5s</button>
+            <button class="chip">10s</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-label"><span>运镜</span></div>
+          <div class="chip-group">
+            <button class="chip active">自动</button>
+            <button class="chip">推镜</button>
+            <button class="chip">环绕</button>
+            <button class="chip">摇臂</button>
+            <button class="chip">手持</button>
+          </div>
+        </div>
+
+        <div class="param-grid">
+          <div class="param"><small>分辨率</small><b>1080p</b></div>
+          <div class="param"><small>生成数量</small><b>1 条</b></div>
+        </div>
+      </div>
+
+      <div class="panel-foot">
+        <div class="cost-row"><span>预计消耗</span><b>18 积分</b></div>
+        <button class="gen-btn" id="genBtn">生成</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept="image/*,video/*" style="display:none" />
+<script src="assets/js/api.js?v=4"></script>
+<script src="assets/js/render.js?v=4"></script>
+<script src="assets/js/app.js?v=4"></script>
+</body>
+</html>

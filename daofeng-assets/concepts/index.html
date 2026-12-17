@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>原创概念图 · 冷兵器骑战风格</title>
+<style>
+  :root {
+    --bg: #0b0d10;
+    --panel: #14171c;
+    --line: rgba(255,255,255,.09);
+    --t1: #f2f3f5;
+    --t2: rgba(255,255,255,.66);
+    --t3: rgba(255,255,255,.4);
+    --gold: #d8a24a;
+    --mono: ui-monospace, Consolas, Menlo, monospace;
+    --font: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--t1);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.14); border-radius: 8px; border: 3px solid transparent; background-clip: content-box; }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 26px 24px 70px; }
+
+  header { display: flex; align-items: flex-end; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  header h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: .3px; }
+  header p { margin: 5px 0 0; font-size: 12px; color: var(--t3); }
+  header .back { margin-left: auto; font-size: 12px; color: var(--t2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  header .back:hover { color: var(--t1); border-color: rgba(216,162,74,.5); }
+
+  .note { margin-top: 18px; padding: 13px 15px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.025); font-size: 11.5px; line-height: 1.8; color: var(--t3); }
+  .note b { color: var(--t1); font-weight: 500; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+  .item { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--panel); transition: border-color .2s ease, transform .2s ease; }
+  .item:hover { border-color: rgba(216,162,74,.45); transform: translateY(-2px); }
+  .item .shot { position: relative; cursor: zoom-in; background: #08090b; }
+  .item img { display: block; width: 100%; height: auto; }
+  .item .badge {
+    position: absolute; left: 10px; top: 10px; padding: 2px 8px; border-radius: 6px;
+    font-family: var(--mono); font-size: 10px; color: #1d1608; background: var(--gold);
+  }
+  .item .meta { padding: 13px 15px 15px; }
+  .item h2 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+  .item .use { margin: 0 0 9px; font-size: 11.5px; color: var(--t2); }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tags span { padding: 1px 7px; border-radius: 5px; font-size: 10.5px; color: var(--t3); background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+
+  /* 灯箱 */
+  .lb { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: rgba(5,6,8,.92); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+  .lb.open { opacity: 1; pointer-events: auto; }
+  .lb-inner { width: min(1180px, 94vw); max-height: 92vh; display: grid; grid-template-columns: minmax(0,1.6fr) 300px; gap: 18px; }
+  .lb-img { display: flex; align-items: center; justify-content: center; min-height: 0; }
+  .lb-img img { max-width: 100%; max-height: 88vh; border-radius: 10px; box-shadow: 0 30px 80px -20px #000; }
+  .lb-side { padding: 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; gap: 12px; max-height: 88vh; overflow-y: auto; }
+  .lb-side h3 { margin: 0; font-size: 15px; }
+  .lb-side .k { font-family: var(--mono); font-size: 10.5px; color: var(--t3); letter-spacing: .4px; }
+  .lb-side p { margin: 0; font-size: 11.5px; line-height: 1.8; color: var(--t2); }
+  .lb-side .prompt { padding: 10px; border-radius: 8px; background: #0e1013; border: 1px solid var(--line); font-family: var(--mono); font-size: 10.5px; line-height: 1.8; color: rgba(255,255,255,.6); white-space: pre-wrap; }
+  .lb-side .acts { display: flex; gap: 8px; margin-top: auto; }
+  .lb-side .acts a, .lb-side .acts button { flex: 1; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 12px; border: 1px solid var(--line); }
+  .lb-side .acts a { background: var(--gold); color: #1d1608; border-color: transparent; font-weight: 600; }
+  .lb-side .acts button:hover { background: rgba(255,255,255,.06); }
+  .lb-close { position: absolute; right: 22px; top: 20px; width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; color: var(--t2); border: 1px solid var(--line); }
+  .lb-close:hover { color: #fff; background: rgba(255,255,255,.08); }
+
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 11px; line-height: 1.9; color: var(--t3); }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .lb-inner { grid-template-columns: 1fr; }
+    .lb-side { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>原创概念图 · 冷兵器骑战风格</h1>
+      <p>8 张 · AI 生成原创设计 · 4 角色 + 4 场景 · 可直接用于游戏原型与视频分镜</p>
+    </div>
+    <a class="back" href="../index.html">← 返回素材索引</a>
+  </header>
+
+  <div class="note">
+    <b>使用说明：</b>本组图按「中式冷兵器重甲 + 战场写实」风格原创生成，不对应《刀锋铁骑》任何具体角色或美术资产，可用于你的项目做风格定调、角色提案与镜头参考。二次生成时建议沿用同一段风格前缀，保持批次一致性。点击任意图片可查看完整提示词并下载原图。
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    风格关键词前缀（可复用）：<span style="font-family:var(--mono)">Chinese historical cold-weapon warfare, lamellar steel armor, bronze rivets, cinematic painterly concept art, cinematic lighting, desaturated palette with warm accents, ultra detailed materials</span><br />
+    生成方式：AI 文生图；如需商用请核对所用模型的服务条款，并确认画面中不含第三方 IP 元素。
+  </footer>
+</div>
+
+<div class="lb" id="lb">
+  <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+  <div class="lb-inner">
+    <div class="lb-img"><img id="lbImg" src="" alt="" /></div>
+    <aside class="lb-side">
+      <div>
+        <div class="k" id="lbCat">CHARACTER</div>
+        <h3 id="lbTitle"></h3>
+      </div>
+      <p id="lbUse"></p>
+      <div>
+        <div class="k" style="margin-bottom:6px">完整提示词</div>
+        <div class="prompt" id="lbPrompt"></div>
+      </div>
+      <div class="acts">
+        <a id="lbDown" href="#" download>下载原图</a>
+        <button id="lbCopy">复制提示词</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+  var ITEMS = [
+    {
+      file: 'char_heavy_cavalry.jpg',
+      title: '重甲骑将 · 人马俱甲',
+      cat: 'CHARACTER',
+      use: '阵营主将与宣传主视觉；也适合做骑战兵种的最高阶外观基准。',
+      tags: ['札甲', '青铜铆钉', '熊皮披膊', '长槊', '雪原逆光'],
+      prompt: 'Game concept art, original character design: a heavy cataphract general of a Chinese-inspired ancient cavalry army, full-body three-quarter view, standing beside his armored warhorse. Lamellar steel armor with bronze rivets, layered shoulder guards, bear-fur mantle, chainmail skirt, tall plumed helmet with face guard, holding a long horse-lance. Cold blue-grey steel against warm bronze accents, snow dust in the air, rim light from low winter sun, cinematic painterly rendering, high material detail, neutral dark studio backdrop, no text, no logo.'
+    },
+    {
+      file: 'char_shield_guard.jpg',
+      title: '刀盾兵 · 结阵抗线',
+      cat: 'CHARACTER',
+      use: '先锋盾卫兵种的中阶外观；盾面做旧纹样可直接当 UI 图标素材来源。',
+      tags: ['札甲', '皮革甲裙', '红布束带', '铁心圆盾', '单手刀'],
+      prompt: 'Game concept art, original character design: a shield-and-saber infantry soldier of an ancient Chinese-style army, full-body three-quarter view, standing in a defensive stance. Riveted lamellar armor, leather lamellar skirt, red cloth sash, worn round wooden shield with iron boss and faded lacquer patterns, single-edged saber in the other hand, cloth-wrapped boots. Dusty battlefield palette, warm torchlight from the side, cool ambient shadows, cinematic painterly concept art, realistic material wear and scratches, neutral dark backdrop, no text, no logo.'
+    },
+    {
+      file: 'char_archer.jpg',
+      title: '神射 · 城头引弓',
+      cat: 'CHARACTER',
+      use: '远程兵种立绘；满引姿态可直接做技能图标与加载页剪影。',
+      tags: ['轻甲', '角弓', '箭囊', '红披风', '烽烟远山'],
+      prompt: 'Game concept art, original character design: a light-armor archer of an ancient Chinese-style army, full-body three-quarter view at the top of a stone rampart, drawing a composite horn bow. Layered leather and light steel lamellar armor, finger tab and arm guard, quiver of arrows at the waist, windblown dark red cloak, focused expression. Overcast grey sky, cold daylight, distant mountains and beacon smoke, cinematic painterly concept art, fine textile and leather detail, neutral background, no text, no logo.'
+    },
+    {
+      file: 'char_physician.jpg',
+      title: '随军医者 · 夜帐',
+      cat: 'CHARACTER',
+      use: '奇行医师/辅助位；帐内暖光构图适合做剧情过场与交互场景。',
+      tags: ['布甲', '药箱', '铜香炉', '银针', '灯笼暖光'],
+      prompt: 'Game concept art, original character design: a battlefield physician of an ancient Chinese-style army, full-body three-quarter view inside a field tent. Padded cloth robe over leather armor, medicine box with drawers, bronze incense burner with drifting smoke, silver needles on a cloth roll, herb pouches, calm and steady expression, short hair tied back. Warm lantern light, deep shadows, muted olive and earth palette, cinematic painterly concept art, authentic historical feel, neutral dark backdrop, no text, no logo.'
+    },
+    {
+      file: 'scene_snow_charge.jpg',
+      title: '雪原骑战 · 拂晓冲锋',
+      cat: 'SCENE',
+      use: '开场大场面 / 骑兵冲锋镜头；雪雾与逆光适合做慢动作与粒子上限测试。',
+      tags: ['雪原', '骑兵方阵', '旌旗', '破晓逆光', '雪山'],
+      prompt: 'Cinematic environment concept art for an original historical war game: a cavalry charge across a frozen snowfield at dawn. Hundreds of armored horsemen in dark steel lamellar armor with red and black banners, snow and ice spray kicked up by hooves, low sun breaking through cold mist, distant mountain ridge and wooden watchtower, long shadows, desaturated blue-grey palette with warm sunrise accents, epic scale, painterly matte-painting style, high detail, no text, no logo.'
+    },
+    {
+      file: 'scene_pass_siege.jpg',
+      title: '关隘攻坚 · 暮色',
+      cat: 'SCENE',
+      use: '攻城关卡主视觉；城墙层次、云梯与火盆可作为关卡布局参考。',
+      tags: ['石砌城墙', '木门楼', '云梯', '火盆浓烟', '金橙落照'],
+      prompt: 'Cinematic environment concept art for an original historical war game: a mountain pass fortress under siege at dusk. Massive stone walls and wooden gatehouse on a cliff, siege ladders and grappling hooks, defenders with spears and shields on the battlements, burning braziers and smoke columns, arrows in flight, valley below shrouded in mist, dramatic golden-orange sunset against deep blue shadows, epic painterly matte painting, ultra detailed stone and timber materials, no text, no logo.'
+    },
+    {
+      file: 'scene_rain_town.jpg',
+      title: '雨夜城巷 · 铁匠铺',
+      cat: 'SCENE',
+      use: '城镇探索 / 剧情对话场景；湿地面反射与灯笼是氛围关键，可直接做调色参考。',
+      tags: ['雨夜', '青石反光', '红灯笼', '铁匠铺火星', '城门远景'],
+      prompt: 'Cinematic environment concept art for an original historical war game: a rain-soaked ancient Chinese town street at night. Wet stone pavement reflecting torchlight and red lanterns, timber-framed shops with tiled eaves, a blacksmith forge glowing orange with sparks, hanging banners and puddles, distant city gate tower in fog, two armored soldiers walking with spears in silhouette, moody teal and amber color grading, painterly realism, rich atmospheric depth, no text, no logo.'
+    },
+    {
+      file: 'scene_camp_muster.jpg',
+      title: '夜营点兵 · 战前集结',
+      cat: 'SCENE',
+      use: '章节过渡 / 大军集结；火把阵列与阅兵台构成强透视，适合做俯拍运镜。',
+      tags: ['夜景', '军阵', '火把阵列', '将台', '星空新月'],
+      prompt: 'Cinematic environment concept art for an original historical war game: a night army camp muster before battle. Rows of armored infantry and cavalry forming up between tents, tall standards and pennants stirring in wind, hundreds of torches and bonfires casting warm pools of light on cold steel, a command platform with a general overlooking the formation, smoke and dust in the air, distant mountain silhouette, epic scale, painterly matte painting, high detail, no text, no logo.'
+    }
+  ];
+
+  var current = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  document.getElementById('grid').innerHTML = ITEMS.map(function (item, i) {
+    return '<article class="item" data-i="' + i + '">' +
+      '<div class="shot"><img loading="lazy" src="' + esc(item.file) + '" alt="' + esc(item.title) + '" />' +
+        '<span class="badge">' + (item.cat === 'SCENE' ? 'SCENE' : 'CHARACTER') + '</span></div>' +
+      '<div class="meta"><h2>' + esc(item.title) + '</h2>' +
+        '<p class="use">' + esc(item.use) + '</p>' +
+        '<div class="tags">' + item.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
+      '</div>' +
+    '</article>';
+  }).join('');
+
+  var lb = document.getElementById('lb');
+
+  function open(index) {
+    current = ITEMS[index];
+    document.getElementById('lbImg').src = current.file;
+    document.getElementById('lbImg').alt = current.title;
+    document.getElementById('lbTitle').textContent = current.title;
+    document.getElementById('lbCat').textContent = current.cat + ' · ' + current.tags.join(' / ');
+    document.getElementById('lbUse').textContent = current.use;
+    document.getElementById('lbPrompt').textContent = current.prompt;
+    document.getElementById('lbDown').href = current.file;
+    document.getElementById('lbDown').setAttribute('download', current.file);
+    lb.classList.add('open');
+  }
+
+  function close() {
+    lb.classList.remove('open');
+  }
+
+  document.getElementById('grid').addEventListener('click', function (e) {
+    var item = e.target.closest('.item');
+    if (!item) return;
+    open(Number(item.getAttribute('data-i')));
+  });
+
+  document.getElementById('lbClose').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+  document.getElementById('lbCopy').addEventListener('click', function () {
+    if (!current) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(current.prompt);
+    this.textContent = '已复制';
+    var self = this;
+    setTimeout(function () { self.textContent = '复制提示词'; }, 1400);
+  });
+</script>
+</body>
+</html>

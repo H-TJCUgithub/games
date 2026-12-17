@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>铁骑计划 · 冷兵器骑战游戏开发方案</title>
+<style>
+  :root{
+    --bg:#0c0e12; --panel:#13171d; --line:rgba(255,255,255,.09);
+    --gold:#d8a24a; --gold2:#f0c987; --t1:#f2ede3; --t2:rgba(242,237,227,.7); --t3:rgba(242,237,227,.45);
+    --mono:"Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--t1);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    line-height:1.85;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:64px 32px 100px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+  h1{font-size:38px;letter-spacing:1px;margin:14px 0 12px}
+  h1 em{font-style:normal;color:var(--gold2)}
+  .lead{color:var(--t2);font-size:14px;max-width:820px}
+  .meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;font-family:var(--mono);font-size:11px;color:var(--t3)}
+  .meta b{color:var(--gold2);font-weight:500}
+
+  h2{font-size:21px;margin:52px 0 6px;letter-spacing:.5px}
+  h2 .num{font-family:var(--mono);font-size:12px;color:var(--gold);margin-right:10px;letter-spacing:2px}
+  h3{font-size:15px;margin:28px 0 8px;color:var(--gold2);font-weight:600}
+  p{color:var(--t2);font-size:13.5px;margin:10px 0}
+  p b,li b{color:var(--t1);font-weight:600}
+  .rule{height:1px;background:var(--line);margin:14px 0 8px}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:12.5px}
+  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;letter-spacing:1px;color:var(--gold);font-weight:600;background:rgba(216,162,74,.06)}
+  td{color:var(--t2)}
+  td b{color:var(--t1)}
+  .num-cell{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+  tbody tr:hover{background:rgba(255,255,255,.02)}
+
+  ul,ol{padding-left:20px;font-size:13.5px;color:var(--t2)}
+  li{margin:6px 0}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card h4{font-size:12px;letter-spacing:1px;color:var(--gold);font-weight:600;margin-bottom:6px}
+  .card p{font-size:12.5px;margin:0}
+  .card b{font-size:19px;color:var(--t1);display:block;margin-bottom:2px;font-weight:600}
+
+  .callout{border-left:2px solid var(--gold);background:rgba(216,162,74,.06);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+  .callout p{margin:0;font-size:13px}
+  .danger{border-left-color:#b4462f;background:rgba(180,70,47,.08)}
+  .danger p{color:rgba(242,237,227,.8)}
+
+  .tl{display:flex;flex-direction:column;gap:0;margin:16px 0}
+  .tl-item{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:14px 0;border-top:1px solid var(--line)}
+  .tl-item:last-child{border-bottom:1px solid var(--line)}
+  .tl-when{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:1px}
+  .tl-body h4{font-size:14px;margin-bottom:6px}
+  .tl-body p{font-size:12.5px;margin:0 0 6px}
+  .tl-body ul{margin:0}
+
+  .tag{display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:4px;
+    border:1px solid var(--line);color:var(--t3);margin-right:6px}
+
+  .kpi{font-family:var(--mono);font-size:11.5px;color:var(--gold2)}
+  footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--t3);font-size:11.5px}
+  @media(max-width:820px){.cards{grid-template-columns:1fr}.tl-item{grid-template-columns:1fr;gap:6px}.wrap{padding:40px 18px 70px}h1{font-size:28px}}
+  @media print{body{background:#fff;color:#111}h1,h2,h3{color:#111}p,td,li{color:#333}.card,.callout,tl-item{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Production Plan · Cold Weapon Cavalry Melee</div>
+  <h1>铁骑计划 · <em>开发方案</em></h1>
+  <p class="lead">面向「中式冷兵器骑战 + 兵团指挥」的多人动作游戏开发方案。目标是做出自己的产品，而不是复制《刀锋铁骑》的资产：原版模型、贴图、地图、UI 属腾讯/北极光版权，1:1 复制属于侵权，无法商业发行。以下按真实生产线给出范围、架构、资产规范、人力预算、里程碑与验收口径。</p>
+  <div class="meta">
+    <span>版本 <b>V1.0</b></span>
+    <span>周期 <b>18–24 个月</b></span>
+    <span>团队 <b>12–16 人</b></span>
+    <span>预算 <b>1000–1500 万</b></span>
+    <span>目标 <b>10v10 + 亲兵 AI</b></span>
+  </div>
+
+  <h2><span class="num">01</span>产品定位与范围</h2>
+  <div class="rule"></div>
+  <p>品类：<b>第三人称冷兵器骑战动作 + 小队兵团指挥 + 据点/攻城目标玩法</b>。单局 8–12 分钟，10v10 玩家，每人携带 4–8 名亲兵 AI，胜负由目标推进而非纯击杀。</p>
+
+  <h3>MVP 范围（写死，不再扩）</h3>
+  <table>
+    <thead><tr><th style="width:150px">维度</th><th>MVP 内容</th><th style="width:150px">不做</th></tr></thead>
+    <tbody>
+      <tr><td><b>模式</b></td><td>据点争夺、攻城（冲车破门 → 城内占点）、护送</td><td>大世界、PVE 剧情</td></tr>
+      <tr><td><b>职业</b></td><td>先锋（刀盾）、骠骑（骑枪）、神射（弓）、奇行（短兵/投掷）</td><td>转职树、天赋</td></tr>
+      <tr><td><b>兵团</b></td><td>4 类亲兵（刀盾/长枪/弓/骑）、4 条指令（跟随/结阵/冲锋/齐射）</td><td>兵团养成、装备</td></tr>
+      <tr><td><b>地图</b></td><td>2 张：雪原、关隘（含城门与冲车）</td><td>城池内景、季节变体</td></tr>
+      <tr><td><b>武器</b></td><td>8 把（刀、剑、枪、槊、戟、弓、弩、飞刀）</td><td>随机词条、强化</td></tr>
+      <tr><td><b>系统</b></td><td>账号、匹配、战绩、好友、基础外观</td><td>交易、公会、赛季通行证</td></tr>
+      <tr><td><b>平台</b></td><td>PC（Steam 海外先行），国内另备版号</td><td>主机、移动端</td></tr>
+    </tbody>
+  </table>
+
+  <h3>核心操作（手感基线）</h3>
+  <ul>
+    <li>三段连击（伤害 1.0 / 1.15 / 1.42 倍），格挡减伤 70%，弹反窗口 0.18 秒</li>
+    <li>翻滚 0.45 秒无敌，体力上限 100，疾跑 5/秒消耗</li>
+    <li>骑乘：马速 &gt; 6.4 m/s 撞击造成 24 伤 + 3.2 m 击退；骑枪冲锋伤害 ×1.35</li>
+    <li>兵团：F 冲锋（9 秒）、V 结阵（盾墙减伤 30%）、G 副武器、Q/E 转向</li>
+    <li>服务器权威判定，客户端预测 + 回滚，延迟补偿 120 ms</li>
+  </ul>
+
+  <h2><span class="num">02</span>技术架构</h2>
+  <div class="rule"></div>
+  <h3>引擎选型：UE5.4+（推荐）</h3>
+  <table>
+    <thead><tr><th style="width:120px">方案</th><th>优势</th><th>代价</th></tr></thead>
+    <tbody>
+      <tr><td><b>UE5</b>（推荐）</td><td>Nanite 撑大场景、Lumen 光照、Chaos 做城门/冲车破坏、Motion Matching 做骑战动作、Dedicated Server 成熟</td><td>包体大、C++ 门槛、移动端不适用（本项目不需要）</td></tr>
+      <tr><td>Unity 6 HDRP</td><td>团队易招、迭代快、Netcode 生态好</td><td>大规模骑战与破坏需自研，同屏单位性能弱于 UE5</td></tr>
+    </tbody>
+  </table>
+
+  <h3>服务端与后端</h3>
+  <table>
+    <thead><tr><th style="width:170px">模块</th><th>选型</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>战斗服</td><td><b>UE Dedicated Server（Linux）</b></td><td>单局 20 玩家 + 80 AI，Tick 30 Hz，AI 全服务器权威</td></tr>
+      <tr><td>编排</td><td>Agones + K8s</td><td>按房间弹性伸缩，空闲缩容到 0</td></tr>
+      <tr><td>后端服务</td><td>Go 微服务（账号/匹配/背包/战绩/支付）</td><td>gRPC 内部通信，网关出 REST</td></tr>
+      <tr><td>存储</td><td>MySQL 8 + Redis + Kafka</td><td>战绩与流水落库，行为事件走 Kafka 埋点</td></tr>
+      <tr><td>文件</td><td>对象存储 + CDN</td><td>客户端热更资源、截图、录像</td></tr>
+      <tr><td>反外挂</td><td>EAC / BattlEye + 服务端校验</td><td>伤害、命中、位置全部服务器复核</td></tr>
+    </tbody>
+  </table>
+
+  <h3>性能预算（必须写进验收）</h3>
+  <div class="cards">
+    <div class="card"><h4>客户端帧</h4><b>16.6 ms</b><p>1080p / 中高画质，同屏 100 单位</p></div>
+    <div class="card"><h4>Draw Call</h4><b>≤ 2500</b><p>Nanite + 实例化 + HISM 植被</p></div>
+    <div class="card"><h4>服务器 Tick</h4><b>≤ 20 ms</b><p>30 Hz，AI 分帧调度</p></div>
+  </div>
+
+  <h2><span class="num">03</span>美术资产规范</h2>
+  <div class="rule"></div>
+  <p>规范的作用是让外包可验收：面数、贴图、命名、单位统一，进引擎不返工。</p>
+  <table>
+    <thead><tr><th>资产</th><th>LOD0 面数</th><th>贴图</th><th>单位/尺度</th><th>工期（工作日）</th></tr></thead>
+    <tbody>
+      <tr><td><b>角色（含甲片）</b></td><td class="num-cell">45k–70k tris</td><td>4K × 3（BaseColor / Normal / RMA）</td><td>1 单位 = 1 cm，身高 175</td><td class="num-cell">12–18 天</td></tr>
+      <tr><td><b>具装战马</b></td><td class="num-cell">55k–80k tris</td><td>4K × 3</td><td>肩高 145</td><td class="num-cell">25–35 天</td></tr>
+      <tr><td><b>武器</b></td><td class="num-cell">3k–8k tris</td><td>2K × 2</td><td>按设计图实际尺寸</td><td class="num-cell">3–5 天</td></tr>
+      <tr><td><b>场景模块</b></td><td class="num-cell">2k–6k tris / 4m 件</td><td>Trim Sheet 2K × 2</td><td>4m 网格对齐</td><td class="num-cell">按图 15–25 天</td></tr>
+      <tr><td><b>攻城器械</b></td><td class="num-cell">8k–15k tris</td><td>2K × 3</td><td>冲车 6m 长</td><td class="num-cell">6–10 天</td></tr>
+      <tr><td><b>特效</b></td><td class="num-cell">Niagara，≤ 6 层</td><td>序列帧 512–1024</td><td>刀光/箭雨/扬尘/破门</td><td class="num-cell">1–3 天/个</td></tr>
+    </tbody>
+  </table>
+
+  <h3>管线</h3>
+  <p>Blender / Maya 中模 → ZBrush 高模 → Substance Painter 贴图 → UE5 组装（LOD、Socket、物理资产）。命名规范 <span class="tag">CHR_Vanguard_A</span> <span class="tag">WPN_Dao_01</span> <span class="tag">ENV_Snow_Kit_04</span>，全部英文小写下划线。</p>
+
+  <h3>动画</h3>
+  <ul>
+    <li>动作捕捉优先：骑乘（慢步/跑步/冲锋/受击落马）、步战（三段连击/格挡/弹反/翻滚/上下马）</li>
+    <li>基础包约 <b>250–400 条</b>，动捕棚 <b>800–1500 元/小时</b>，含清理与重定向约 25–35 万</li>
+    <li>骑战手感关键在「马—人—武器」三层动画叠加与根运动融合，需 TA 专项调优 4–6 周</li>
+  </ul>
+
+  <h2><span class="num">04</span>团队与预算</h2>
+  <div class="rule"></div>
+  <table>
+    <thead><tr><th>岗位</th><th>人数</th><th>职责</th></tr></thead>
+    <tbody>
+      <tr><td>制作人</td><td class="num-cell">1</td><td>范围控制、里程碑、外包与预算</td></tr>
+      <tr><td>主策 / 战斗策划 / 系统策划</td><td class="num-cell">3</td><td>战斗数值、兵团指令、模式与目标</td></tr>
+      <tr><td>UE 客户端程序</td><td class="num-cell">3</td><td>战斗、骑乘、动画状态机、UI</td></tr>
+      <tr><td>服务器 / 后端</td><td class="num-cell">2</td><td>DS 同步、匹配、账号、战绩</td></tr>
+      <tr><td>技术美术 TA</td><td class="num-cell">1</td><td>材质、性能、动画蓝图、特效管线</td></tr>
+      <tr><td>角色 / 场景 / 特效美术</td><td class="num-cell">4</td><td>角色与马、模块化场景、Niagara</td></tr>
+      <tr><td>动画师</td><td class="num-cell">2</td><td>动捕清理、骑战与步战动画</td></tr>
+      <tr><td>UI / QA</td><td class="num-cell">2</td><td>界面、兼容性、回归测试</td></tr>
+      <tr><td><b>合计</b></td><td class="num-cell"><b>16</b></td><td>可按 12 人精简（周期 +4–6 个月）</td></tr>
+    </tbody>
+  </table>
+
+  <h3>预算口径（人民币，二线城市）</h3>
+  <table>
+    <thead><tr><th>科目</th><th>计算方式</th><th>金额</th></tr></thead>
+    <tbody>
+      <tr><td>人力</td><td>16 人 × 24 月 × 2.5–3.5 万/月</td><td class="num-cell">960–1340 万</td></tr>
+      <tr><td>外包资产</td><td>12 角色 + 4 马 + 20 武器 + 2 场景 + 攻城器械</td><td class="num-cell">90–120 万</td></tr>
+      <tr><td>动捕</td><td>250–400 条，含清理重定向</td><td class="num-cell">25–35 万</td></tr>
+      <tr><td>服务器与中间件</td><td>DS 集群 + CDN + 反外挂授权（年）</td><td class="num-cell">20–40 万/年</td></tr>
+      <tr><td>版号、法务、商标</td><td>版号代理 + 商标检索 + 合同</td><td class="num-cell">15–40 万</td></tr>
+      <tr><td><b>合计</b></td><td>24 个月到上线</td><td class="num-cell"><b>约 1100–1500 万</b></td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p><b>压缩方案：</b>8 人核心 + 全外包资产 + 12 个月 EA，预算可压到 <b>500–700 万</b>，代价是内容量减半（1 图 2 模式 4 职业），且骑战手感调优时间不足，风险高。</p>
+  </div>
+
+  <h2><span class="num">05</span>里程碑与验收</h2>
+  <div class="rule"></div>
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-when">M0 · 0–3 月</div>
+      <div class="tl-body">
+        <h4>玩法原型</h4>
+        <p>1 职业、1 张白模图、4 名亲兵、冲锋与格挡。目标：证明「骑战 + 兵团」好玩。</p>
+        <ul><li>验收：60 fps；10 分钟无阻断 bug；5 人盲测评分 ≥ 7/10；录 2 分钟可传播片段</li></ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-when">M1 · 3–6 月</div>
+      <div class="tl-body">
+        <h4>垂直切片</h4>
+        <p>1 张完整关隘图、4 职业、骑兵、冲车破门、据点占领，10v10 联机可跑通。</p>
+        <ul><li>验收：20 人同局稳定 30 分钟；断线重连成功；服务器 CPU ≤ 70%</li></ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-when">M2 · 6–12 月</div>
+      <div class="tl-body">
+        <h4>Alpha</h4>
+        <p>2 图 3 模式、8 武器、4 类亲兵、账号匹配战绩、基础外观。</p>
+        <ul><li>验收：匹配 &lt; 60 秒；崩溃率 &lt; 0.5%；外挂样本 0 例绕过</li></ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-when">M3 · 12–18 月</div>
+      <div class="tl-body">
+        <h4>Beta</h4>
+        <p>商业化、赛季、反外挂、性能优化、内容量补齐。</p>
+        <ul><li>验收：7 日留存 ≥ 25%（小规模测试）；首日付费率 ≥ 3%（如有内购）</li></ul>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-when">M4 · 18–24 月</div>
+      <div class="tl-body">
+        <h4>上线</h4>
+        <p>压测、合规、发行（Steam 海外 / 国内版号）。</p>
+        <ul><li>验收：5000 CCU 压测通过；回滚预案演练；版号与商标齐备</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <h2><span class="num">06</span>合规与风险</h2>
+  <div class="rule"></div>
+  <div class="callout danger">
+    <p><b>版权红线：</b>不使用《刀锋铁骑》或任何商业作品的角色造型、甲胄纹样、地图布局、UI 图标、音效。名称、美术、音乐全部原创；外包合同须写明原创声明与 IP 归属，并要求提供过程稿以备举证。国内上线需游戏版号（ISBN），周期 6–12 个月，需提前立项申报；海外 Steam 可先 EA。</p>
+  </div>
+  <table>
+    <thead><tr><th style="width:200px">风险</th><th>影响</th><th>应对</th></tr></thead>
+    <tbody>
+      <tr><td><b>骑战手感不成立</b></td><td>项目核心失败</td><td>M0 只做这一件事；动捕 + 手调并行；每周可玩版本</td></tr>
+      <tr><td>网络同步与延迟补偿</td><td>近战判定不可信</td><td>服务器权威 + 回滚；先做 10v10，AI 分帧</td></tr>
+      <tr><td>内容量不足</td><td>留存低</td><td>模块化场景 + 兵团差异化，而非堆地图</td></tr>
+      <tr><td>版号与合规</td><td>无法国内发行</td><td>提前 12 个月申报；海外先行验证</td></tr>
+      <tr><td>外包质量不一</td><td>返工超支</td><td>本方案资产规范 + 两轮比价 + 里程碑付款</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">07</span>现有资产如何复用</h2>
+  <div class="rule"></div>
+  <ul>
+    <li><b>18 张原创原画</b>作为 Art Bible：角色三视图、武器设计图、特效四段式、场景气氛图，直接作为外包 Brief 附件与验收对照</li>
+    <li><b>网页原型</b>作为玩法验证器：已验证三段连击、格挡、骑兵撞击、兵团冲锋/结阵、冲车破门与据点进度，可作为 M0 的玩法参考而非最终实现</li>
+    <li><b>待补资产</b>：四职业八向旋转图、武器三视图与拆件图、材质球（金属/皮革/木/布）、色板 sRGB 值、动作参考视频（骑乘与劈砍）</li>
+    <li><b>外包 Brief 模板</b>：资产名 / 用途 / 面数 / 贴图规格 / 尺寸 / 参考图三张 / 交付格式（FBX 2020 + 4K PNG）/ 验收标准 / 工期与付款节点</li>
+  </ul>
+
+  <h3>本周可执行的三件事</h3>
+  <ol>
+    <li>把 MVP 范围压成一页 GDD（4 职业、2 图、3 模式、8 武器），锁定不再加需求</li>
+    <li>找 2–3 家外包比价：先报 1 个角色 + 1 匹具装马，验证报价与质量</li>
+    <li>用 UE5 第三人称模板搭 1 张白模图，接入 4 名亲兵跟随与冲锋，验证 M0 手感</li>
+  </ol>
+
+  <footer>
+    本方案为原创项目规划，不包含也不建议使用任何第三方商业游戏的资产、代码或美术资源。<br />
+    价格与工时为国内市场参考口径，实际以询价与团队所在地为准。
+  </footer>
+</div>
+</body>
+</html>

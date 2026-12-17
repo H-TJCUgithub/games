@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>铁骑 · 冷兵器战场（原创原型）</title>
+<meta name="description" content="原创冷兵器骑战动作原型：先锋 / 骠骑 / 神射 / 奇行 四职业，第三人称近战、弓箭、骑马冲阵与据点争夺。" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<!-- 顶部 HUD -->
+<div id="hud" class="hidden">
+  <div class="hud-left">
+    <div class="portrait" id="hudClassIcon">先</div>
+    <div class="bars">
+      <div class="bar hp"><i id="hpFill"></i><span id="hpText">140 / 140</span></div>
+      <div class="bar sp"><i id="spFill"></i></div>
+      <div class="hud-name"><b id="hudClassName">先锋</b><span id="hudWeapon">单手刀 · 圆盾</span></div>
+      <div class="squad-row"><span>亲兵 <b id="formationText">跟随</b></span><div class="squad-dots" id="squadDots"></div></div>
+    </div>
+  </div>
+
+  <div class="hud-center">
+    <div class="objective">
+      <span class="obj-label" id="objLabel">据点争夺</span>
+      <div class="obj-bar"><i id="objFill"></i></div>
+      <span class="obj-num" id="objText">0%</span>
+    </div>
+    <div class="obj-hint" id="objHint">站入中央旗圈推进占领</div>
+  </div>
+
+  <div class="hud-right">
+    <div class="stat"><span>击杀</span><b id="killText">0</b></div>
+    <div class="stat"><span>阵亡</span><b id="deathText">0</b></div>
+    <div class="stat"><span>波次</span><b id="waveText">1</b></div>
+    <div class="stat"><span>时间</span><b id="timeText">03:00</b></div>
+  </div>
+
+  <div class="killfeed" id="killfeed"></div>
+  <div class="combo" id="comboBox"><b id="comboNum">2</b><span>连击</span></div>
+
+  <div class="hud-ammo" id="ammoBox">
+    <b id="ammoNum">5</b>
+    <span><kbd>G</kbd>飞刀</span>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="hint-keys">
+      <span><kbd>W A S D</kbd>移动</span>
+      <span><kbd>Shift</kbd>疾跑</span>
+      <span><kbd>空格</kbd>翻滚</span>
+      <span><kbd>左键</kbd>攻击</span>
+      <span><kbd>右键</kbd>格挡</span>
+      <span><kbd>F</kbd>亲兵冲锋</span>
+      <span><kbd>V</kbd>结阵</span>
+      <span><kbd>G</kbd>飞刀</span>
+      <span><kbd>R</kbd>重开</span>
+    </div>
+    <div class="lock-tip" id="lockTip">点击画面锁定视角 · 拖拽鼠标也可转向</div>
+  </div>
+
+  <div class="hitmark" id="hitmark">✕</div>
+  <div class="vignette" id="vignette"></div>
+</div>
+
+<!-- 主菜单 -->
+<div id="menu" class="screen">
+  <div class="menu-bg"></div>
+  <div class="menu-inner">
+    <header class="brand">
+      <span class="brand-mark">铁</span>
+      <div>
+        <h1>铁骑 <em>IRON CAVALRY</em></h1>
+        <p>原创冷兵器骑战动作原型 · 非商业同人练习 · 与任何现有商业游戏无资产关联</p>
+      </div>
+    </header>
+
+    <div class="menu-grid">
+      <section class="panel">
+        <div class="panel-head"><h2>选择职业</h2><span>点击卡片切换</span></div>
+        <div class="classes" id="classList"></div>
+        <div class="class-detail" id="classDetail">
+          <h3>先锋</h3>
+          <p>持盾抗线，正面城墙。格挡减伤最高，适合新手。</p>
+          <div class="stats">
+            <span>生命 <b>140</b></span><span>伤害 <b>26</b></span><span>速度 <b>6.2</b></span><span>格挡 <b>70%</b></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>选择战场</h2><span>原创场景</span></div>
+        <div class="maps" id="mapList"></div>
+        <div class="panel-head" style="margin-top:18px"><h2>规则</h2></div>
+        <ul class="rules">
+          <li>你带 4 名亲兵作战：他们会跟随、自动交战，按 F 可下令集体冲锋。</li>
+          <li>雪原图为据点争夺：占领中央旗圈，进度满 100% 获胜。</li>
+          <li>关隘图为攻城模式：靠近冲车按住 W 撞击城门，破门后攻入城内占领。</li>
+          <li>敌方每 30 秒增援一波，阵亡后 4 秒在己方营地复活。</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="menu-foot">
+      <div class="keys-note">
+        <b>操作</b> WASD 移动 · Shift 疾跑 · 空格 翻滚 · 左键 / J 三段连击 · 右键 格挡 · F 亲兵冲锋 · V 结阵盾墙 · G 投掷飞刀 · 神射左键射箭 · 骠骑高速撞击附加伤害 · Esc 暂停
+      </div>
+      <div class="foot-actions">
+        <a class="art-entry" href="characters.html">角色展示 · 游戏内模型</a>
+        <a class="art-entry" href="art/index.html" target="_blank">资产库 · 18 张原创原画</a>
+        <button id="startBtn" class="start">进入战场</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 结算 -->
+<div id="result" class="screen hidden">
+  <div class="result-card">
+    <img class="result-art" id="resultArt" alt="" />
+    <div class="res-tag" id="resTag">胜利</div>
+    <h2 id="resTitle">据点已占领</h2>
+    <div class="res-stats">
+      <div><span>击杀</span><b id="resKills">0</b></div>
+      <div><span>阵亡</span><b id="resDeaths">0</b></div>
+      <div><span>用时</span><b id="resTime">0:00</b></div>
+      <div><span>职业</span><b id="resClass">先锋</b></div>
+    </div>
+    <div class="res-actions">
+      <button id="againBtn" class="start">再来一局</button>
+      <button id="backBtn" class="ghost">返回菜单</button>
+    </div>
+  </div>
+</div>
+
+<!-- 暂停 -->
+<div id="pause" class="screen hidden">
+  <div class="pause-card">
+    <img class="pause-art" id="pauseArt" alt="" />
+    <h2>战斗暂停</h2>
+    <p>点击继续回到战场</p>
+    <button id="resumeBtn" class="start">继续战斗</button>
+    <button id="quitBtn" class="ghost">退出到菜单</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./assets/js/vendor/three.module.js"
+  }
+}
+</script>
+<script type="module">
+  import * as THREE from 'three';
+  import { GLTFLoader } from './assets/js/vendor/loaders/GLTFLoader.js';
+  import { clone as cloneSkinned } from './assets/js/vendor/utils/SkeletonUtils.js';
+  window.THREE = THREE;
+  window.GLTFLoader = GLTFLoader;
+  window.cloneSkinned = cloneSkinned;
+  await import('./assets/js/game.js');
+</script>
+</body>
+</html>

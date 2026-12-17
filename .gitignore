@@ -1,0 +1,12 @@
+# 依赖与构建产物
+node_modules/
+tieji-art-pack.zip
+
+# 工具缓存与临时输出
+.trae-html-share-packages/
+.screenshots/
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db

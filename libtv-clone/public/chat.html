@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>对话创作 - LibTV</title>
+<meta name="description" content="LibTV · 用对话完成从创意到成片的全流程创作。" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/style.css?v=4" />
+</head>
+<body class="chat-body">
+
+<div class="page">
+
+  <header class="hdr">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M13.5 2 4 14h6l-1.5 8L20 10h-6.5z"/></svg></span>
+      <span class="logo-text">Lib<span>TV</span></span>
+    </a>
+    <nav class="hdr-nav">
+      <a href="index.html">创作精选</a>
+      <a href="projects.html">我的项目</a>
+      <a href="arena.html">模型竞技场</a>
+      <a href="creator.html">创作者</a>
+    </nav>
+    <div class="hdr-right">
+      <button class="btn-member">
+        <svg viewBox="0 0 24 24"><path d="m12 3 3.2 6.3 6.8 1-4.9 4.8 1.2 6.9-6.3-3.3-6.3 3.3 1.2-6.9L2 10.3l6.8-1z"/></svg>
+        开通会员
+      </button>
+      <button class="btn-signup">注册 / 登录</button>
+    </div>
+  </header>
+
+  <div class="chat-shell">
+    <aside class="chat-side">
+      <button class="chat-new">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        新建对话
+      </button>
+      <div class="side-label">我的会话</div>
+    </aside>
+
+    <section class="chat-main">
+      <div class="chat-thread" id="chatThread">
+        <div class="msg me">
+          <span class="msg-avatar">我</span>
+          <div class="msg-body">
+            <div class="bubble">帮我做一个雨夜霓虹的短片，少女撑透明伞在重庆街头回眸，35mm 胶片感，慢动作。</div>
+            <div class="msg-time">14:02</div>
+          </div>
+        </div>
+
+        <div class="msg">
+          <span class="msg-avatar agent"><svg viewBox="0 0 24 24"><path d="M13.5 2 4 14h6l-1.5 8L20 10h-6.5z"/></svg></span>
+          <div class="msg-body">
+            <div class="bubble">已经根据你的描述拆成 4 个镜头，并锁定角色一致性。建议先用 Kling 4.5 Preview 出 5 秒测试片，确认影调后再扩到 20 秒。</div>
+            <div class="agent-card">
+              <div class="ac-head"><b>分镜脚本已生成</b><span class="ac-badge">Kling 4.5</span></div>
+              <div class="agent-shots">
+                <div class="agent-shot"><img src="https://libtv-res.liblib.art/upload-images/1d04b39841f74d17a3b703283543aa54/upload-1797241312839-dayumy44.png?x-oss-process=image/resize,w_400,m_lfit/format,webp" alt="分镜 01" /><i>01</i></div>
+                <div class="agent-shot"><img src="https://libtv-res.liblib.art/upload-images/5392c619b74e4010bf591ebff17478ab/5b1ecf2e52b5fb63f32d69101a4475383eeaefc0.png?x-oss-process=image/resize,w_400,m_lfit/format,webp" alt="分镜 02" /><i>02</i></div>
+                <div class="agent-shot"><img src="https://libtv-res.liblib.art/upload-images/e32469f1cda3481581e3b1fef896d2a7/76ff5905febe65a2ebfc6facdc65223dd2190f98.png?x-oss-process=image/resize,w_400,m_lfit/format,webp" alt="分镜 03" /><i>03</i></div>
+                <div class="agent-shot"><img src="https://libtv-res.liblib.art/upload-images/b0830024184d4571b6c82f49eb67ac14/223c15c972d72a77330e1abc8d66c431dce3042e.jpg?x-oss-process=image/resize,w_400,m_lfit/format,webp" alt="分镜 04" /><i>04</i></div>
+              </div>
+              <div class="ac-foot">4 个镜头 · 16:9 · 共 20 秒<a class="btn-mini" href="workspace.html">在画布中继续</a></div>
+            </div>
+            <div class="msg-time">14:02</div>
+          </div>
+        </div>
+
+        <div class="msg me">
+          <span class="msg-avatar">我</span>
+          <div class="msg-body">
+            <div class="bubble">把结尾改成雨停后的天台，情绪再收一点。</div>
+            <div class="msg-time">14:05</div>
+          </div>
+        </div>
+
+        <div class="msg">
+          <span class="msg-avatar agent"><svg viewBox="0 0 24 24"><path d="M13.5 2 4 14h6l-1.5 8L20 10h-6.5z"/></svg></span>
+          <div class="msg-body">
+            <div class="bubble">已把镜头 04 换成雨停天台：地面残留水光，人物背影拉长，配乐降到 72BPM 并留 0.5 秒静默。左侧会话已保存这一版。</div>
+            <div class="msg-time">14:06</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-composer">
+        <div class="chat-hints">
+          <button class="chat-hint" data-text="把上面 4 个镜头扩写到 30 秒，节奏更慢">扩写到 30 秒</button>
+          <button class="chat-hint" data-text="换一版 9:16 竖屏构图，适合投放短视频平台">改竖屏 9:16</button>
+          <button class="chat-hint" data-text="生成一版更克制的配乐，钢琴 + 环境雨声">换配乐</button>
+          <button class="chat-hint" data-text="把画风改成日系动画赛璐璐风格">改日系动画</button>
+        </div>
+        <div class="agent-bar">
+          <span class="orb"></span>
+          <input class="agent-input" id="chatInput" type="text" placeholder="继续描述你的想法，或输入 / 调用技能，例如 /storyboard" />
+          <button class="agent-send" id="chatSend" aria-label="发送">
+            <svg viewBox="0 0 24 24"><path d="M5 12h13M12 5.5 18.5 12 12 18.5"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="assets/js/api.js?v=4"></script>
+<script src="assets/js/render.js?v=4"></script>
+<script src="assets/js/app.js?v=4"></script>
+</body>
+</html>

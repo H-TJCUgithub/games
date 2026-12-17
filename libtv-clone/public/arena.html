@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>模型竞技场 - LibTV</title>
+<meta name="description" content="LibTV 模型竞技场：同一提示词双模型盲测对比与实时榜单。" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/style.css?v=4" />
+</head>
+<body>
+
+<div class="page">
+
+  <header class="hdr">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M13.5 2 4 14h6l-1.5 8L20 10h-6.5z"/></svg></span>
+      <span class="logo-text">Lib<span>TV</span></span>
+    </a>
+    <nav class="hdr-nav">
+      <a href="index.html">创作精选</a>
+      <a href="projects.html">我的项目</a>
+      <a href="arena.html" class="active">模型竞技场</a>
+      <a href="creator.html">创作者</a>
+    </nav>
+    <div class="hdr-right">
+      <button class="btn-member">
+        <svg viewBox="0 0 24 24"><path d="m12 3 3.2 6.3 6.8 1-4.9 4.8 1.2 6.9-6.3-3.3-6.3 3.3 1.2-6.9L2 10.3l6.8-1z"/></svg>
+        开通会员
+      </button>
+      <button class="btn-signup">注册 / 登录</button>
+    </div>
+  </header>
+
+  <div class="page-hero" style="border-bottom:0;padding-bottom:6px">
+    <div class="ph-text">
+      <h1>模型竞技场</h1>
+      <p>同一段提示词，交给两个模型同时生成。你来投票，榜单实时更新 —— 让好模型被看见。</p>
+    </div>
+    <div class="ph-actions">
+      <button class="btn-secondary">换一组</button>
+      <button class="btn-primary">开始盲测</button>
+    </div>
+  </div>
+
+  <div class="arena-intro">
+    <svg viewBox="0 0 24 24"><path d="M5 20V9M12 20V4M19 20v-7"/><path d="M3 20h18"/></svg>
+    <div>
+      <h3>本周已累计 12,486 次对比投票</h3>
+      <p>盲测模式下模型名称会隐藏，投票后揭晓；榜单按胜率与 ELO 综合排序。</p>
+    </div>
+  </div>
+
+  <div class="arena-grid" id="arenaGrid"></div>
+
+  <div class="section-title">模型榜单<span class="count">近 7 天</span></div>
+  <table class="rank-table">
+    <thead>
+      <tr><th class="idx">#</th><th>模型</th><th class="mono">胜率</th><th class="mono">ELO</th><th class="score">综合评分</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="idx top">01</td><td>Kling 4.5 Preview</td><td class="mono">68.4%</td><td class="mono">1284</td><td><div class="rank-bar"><i style="width:96%"></i></div></td></tr>
+      <tr><td class="idx top">02</td><td>HappyWan</td><td class="mono">64.1%</td><td class="mono">1246</td><td><div class="rank-bar"><i style="width:90%"></i></div></td></tr>
+      <tr><td class="idx top">03</td><td>SD 2.5 Flash</td><td class="mono">61.7%</td><td class="mono">1218</td><td><div class="rank-bar"><i style="width:84%"></i></div></td></tr>
+      <tr><td class="idx">04</td><td>PixVerse V7</td><td class="mono">57.3%</td><td class="mono">1172</td><td><div class="rank-bar"><i style="width:76%"></i></div></td></tr>
+      <tr><td class="idx">05</td><td>Seedance 2.0</td><td class="mono">54.9%</td><td class="mono">1140</td><td><div class="rank-bar"><i style="width:70%"></i></div></td></tr>
+      <tr><td class="idx">06</td><td>MAGI-2</td><td class="mono">51.2%</td><td class="mono">1104</td><td><div class="rank-bar"><i style="width:63%"></i></div></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script src="assets/js/api.js?v=4"></script>
+<script src="assets/js/render.js?v=4"></script>
+<script src="assets/js/app.js?v=4"></script>
+</body>
+</html>

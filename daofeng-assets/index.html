@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>刀锋铁骑 · 角色 / 场景 / 武器 资产索引</title>
+<style>
+  :root {
+    --bg: #0f1114;
+    --panel: #16191e;
+    --panel-2: #1c2027;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-2: rgba(255, 255, 255, 0.16);
+    --t1: #f2f3f5;
+    --t2: rgba(255, 255, 255, 0.66);
+    --t3: rgba(255, 255, 255, 0.4);
+    --brand: #d8a24a;
+    --brand-bg: rgba(216, 162, 74, 0.14);
+    --red: #e0544d;
+    --blue: #5aa9e6;
+    --green: #57c98b;
+    --mono: ui-monospace, "SFMono-Regular", Consolas, Menlo, monospace;
+    --font: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(90% 60% at 12% -10%, rgba(216, 162, 74, 0.12), transparent 60%),
+      radial-gradient(70% 50% at 100% 0%, rgba(90, 169, 230, 0.1), transparent 55%),
+      var(--bg);
+    color: var(--t1);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input { font-family: inherit; font-size: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; padding: 0; }
+  ::selection { background: rgba(216, 162, 74, 0.35); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.14); border-radius: 8px; border: 3px solid transparent; background-clip: content-box; }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 24px 80px; }
+
+  /* 头部 */
+  .top { display: flex; align-items: center; gap: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .mark {
+    width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+    display: grid; place-items: center;
+    background: linear-gradient(150deg, #3a2f1d, #171a20);
+    border: 1px solid rgba(216, 162, 74, 0.35);
+    color: var(--brand); font-weight: 700; font-size: 17px;
+  }
+  .top h1 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: .2px; }
+  .top .sub { margin: 3px 0 0; font-size: 12px; color: var(--t3); }
+  .top .meta { margin-left: auto; display: flex; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 26px; padding: 0 9px; border-radius: 7px;
+    font-size: 11.5px; color: var(--t2);
+    background: rgba(255,255,255,.04); border: 1px solid var(--line);
+  }
+  .chip b { color: var(--t1); font-weight: 500; }
+
+  /* 版权提示 */
+  .notice {
+    display: flex; gap: 12px; align-items: flex-start;
+    margin: 20px 0 0; padding: 14px 16px;
+    border-radius: 12px; border: 1px solid rgba(224, 84, 77, 0.32);
+    background: linear-gradient(96deg, rgba(224, 84, 77, 0.12), rgba(224, 84, 77, 0.03));
+  }
+  .notice svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; fill: none; stroke: #ff8b84; stroke-width: 1.8; }
+  .notice b { display: block; font-size: 13px; margin-bottom: 3px; }
+  .notice p { margin: 0; font-size: 12px; line-height: 1.75; color: rgba(255,255,255,.62); }
+
+  /* 工具栏 */
+  .toolbar { display: flex; align-items: center; gap: 10px; margin: 24px 0 18px; flex-wrap: wrap; }
+  .tabs { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: rgba(255,255,255,.045); border: 1px solid var(--line); }
+  .tabs button { height: 29px; padding: 0 13px; border-radius: 8px; font-size: 12.5px; color: var(--t2); }
+  .tabs button:hover { color: var(--t1); }
+  .tabs button.on { color: #201a10; background: var(--brand); font-weight: 600; }
+  .search {
+    display: flex; align-items: center; gap: 8px;
+    height: 36px; padding: 0 12px; min-width: 260px;
+    border-radius: 10px; border: 1px solid var(--line-2); background: rgba(255,255,255,.03);
+  }
+  .search svg { width: 15px; height: 15px; fill: none; stroke: var(--t3); stroke-width: 1.8; }
+  .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 13px; }
+  .search input::placeholder { color: var(--t3); }
+  .count { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--t3); }
+
+  /* 通用区块 */
+  section { margin-top: 30px; }
+  .sec-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+  .sec-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
+  .sec-head span { font-size: 11.5px; color: var(--t3); }
+  .sec-head .line { flex: 1; height: 1px; background: var(--line); }
+
+  /* 卡片 */
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .card {
+    position: relative; display: flex; flex-direction: column; gap: 8px;
+    padding: 14px 14px 12px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--panel);
+    transition: border-color .18s ease, transform .18s ease, background .18s ease;
+  }
+  .card:hover { border-color: rgba(216,162,74,.45); transform: translateY(-2px); background: var(--panel-2); }
+  .card .row { display: flex; align-items: center; gap: 8px; }
+  .card h3 { margin: 0; font-size: 14px; font-weight: 600; }
+  .tag {
+    display: inline-flex; align-items: center; height: 20px; padding: 0 7px;
+    border-radius: 5px; font-size: 10.5px; font-family: var(--mono);
+    color: var(--brand); background: var(--brand-bg);
+  }
+  .tag.blue { color: var(--blue); background: rgba(90,169,230,.14); }
+  .tag.green { color: var(--green); background: rgba(87,201,139,.13); }
+  .tag.gray { color: var(--t3); background: rgba(255,255,255,.06); }
+  .card p { margin: 0; font-size: 11.5px; line-height: 1.7; color: var(--t3); }
+  .card .kv { display: flex; gap: 6px; font-size: 11.5px; color: var(--t2); }
+  .card .kv b { color: var(--t3); font-weight: 400; flex-shrink: 0; }
+  .card .go {
+    display: inline-flex; align-items: center; gap: 4px;
+    margin-top: auto; padding-top: 8px; font-size: 11.5px; color: var(--brand);
+    border-top: 1px dashed var(--line);
+  }
+  .card .go:hover { text-decoration: underline; }
+  .gen-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .gen {
+    padding: 2px 8px; border-radius: 6px; font-size: 11.5px;
+    color: rgba(255,255,255,.72); background: rgba(255,255,255,.05); border: 1px solid var(--line);
+  }
+  .gen.known { color: #ffe1b0; border-color: rgba(216,162,74,.3); background: rgba(216,162,74,.1); }
+
+  /* 职业 */
+  .classes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .cls { padding: 15px 15px 13px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); }
+  .cls h3 { margin: 0 0 4px; font-size: 14px; }
+  .cls .en { font-family: var(--mono); font-size: 10.5px; color: var(--t3); letter-spacing: .5px; }
+  .cls ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .cls li { display: flex; gap: 7px; font-size: 11.5px; color: var(--t2); }
+  .cls li i { width: 4px; height: 4px; margin-top: 7px; border-radius: 50%; background: var(--brand); flex-shrink: 0; }
+
+  /* 表格 */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11px; font-weight: 400; color: var(--t3); background: rgba(255,255,255,.025); white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr:hover td { background: rgba(255,255,255,.02); }
+  td a { color: var(--blue); }
+  td a:hover { text-decoration: underline; }
+  .mono { font-family: var(--mono); font-size: 11.5px; color: var(--t2); }
+
+  /* 合规步骤 */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .step { padding: 15px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); }
+  .step b { display: block; margin-bottom: 6px; font-size: 13px; }
+  .step p { margin: 0; font-size: 11.5px; line-height: 1.75; color: var(--t3); }
+
+  footer { margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--t3); display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .empty { grid-column: 1 / -1; padding: 30px; text-align: center; font-size: 12.5px; color: var(--t3); }
+
+  @media (max-width: 1000px) {
+    .cards, .classes, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="mark">T7</div>
+    <div>
+      <h1>刀锋铁骑 · 角色 / 场景 / 武器 资产索引</h1>
+      <p class="sub">北极光工作室研发 · 腾讯运营 · WeGame 发行 2016-08-18 · 冷兵器对抗竞技</p>
+    </div>
+    <div class="meta">
+      <span class="chip">条目 <b id="total">0</b></span>
+      <span class="chip">可查来源 <b id="sources">0</b></span>
+      <a class="chip" href="concepts/index.html">原创概念图 8 张 →</a>
+    </div>
+  </div>
+
+  <div class="notice">
+    <svg viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
+    <div>
+      <b>这是一份「索引导航」，不是素材包</b>
+      <p>游戏内模型、贴图、骨骼、原画的版权归腾讯 / 北极光工作室所有。本页只整理公开可访问的资料入口与字段清单，不下载、不转存、不打包分发任何原始资产。个人研究可在本机客户端内提取，但不得公开传播；用于你正在做的游戏与视频，请只做风格参考，或先取得官方授权。</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="tabs" id="tabs">
+      <button class="on" data-cat="全部">全部</button>
+      <button data-cat="角色">角色</button>
+      <button data-cat="武器">武器</button>
+      <button data-cat="场景">场景</button>
+      <button data-cat="来源">资料来源</button>
+    </div>
+    <label class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="q" type="search" placeholder="搜索武将 / 职业 / 武器 / 场景关键词" />
+    </label>
+    <span class="count" id="hint">按分类或关键词筛选</span>
+  </div>
+
+  <section data-sec="角色">
+    <div class="sec-head"><h2>角色 · 武将</h2><span>19 位可查名将（官方称已推出 40+ 位）</span><div class="line"></div></div>
+    <div class="cards" id="heroCards"></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>职业体系</h2><span>4 大职业 · 11 个兵种</span><div class="line"></div></div>
+    <div class="classes">
+      <div class="cls">
+        <h3>先锋</h3><div class="en">VANGUARD</div>
+        <ul>
+          <li><i></i>盾卫 · 持盾抗线，正面城墙</li>
+          <li><i></i>陷阵 · 双手重武，近战收割</li>
+          <li><i></i>近卫 · 集团推进，稳定输出</li>
+        </ul>
+      </div>
+      <div class="cls">
+        <h3>神射</h3><div class="en">ARCHER</div>
+        <ul>
+          <li><i></i>强弓 · 蓄力抛物线，远程压制</li>
+          <li><i></i>劲弩 · 直射高伤，弹道平稳</li>
+          <li><i></i>生存弱、机动中等，需前排保护</li>
+        </ul>
+      </div>
+      <div class="cls">
+        <h3>骠骑</h3><div class="en">CAVALRY</div>
+        <ul>
+          <li><i></i>轻骑 · 高速游击与追击</li>
+          <li><i></i>重骑 · 正面冲阵，破阵核心</li>
+          <li><i></i>游骑 · 骑射骚扰，拉扯战场</li>
+        </ul>
+      </div>
+      <div class="cls">
+        <h3>奇行</h3><div class="en">SPECIALIST</div>
+        <ul>
+          <li><i></i>医师 · 香炉回血、银针救人</li>
+          <li><i></i>匠师 · 器械与工事支援</li>
+          <li><i></i>后续版本补充力士、刺客</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section data-sec="武器">
+    <div class="sec-head"><h2>武器 · 冷兵器库</h2><span>主武器 / 副武器 / 辅助武器</span><div class="line"></div></div>
+    <div class="cards" id="weaponCards"></div>
+  </section>
+
+  <section data-sec="场景">
+    <div class="sec-head"><h2>场景 · 城镇与战场</h2><span>官方场景宣传与美术访谈入口</span><div class="line"></div></div>
+    <div class="cards" id="sceneCards"></div>
+  </section>
+
+  <section data-sec="来源">
+    <div class="sec-head"><h2>资料来源清单</h2><span>按可访问性标注，链接可能随时间失效</span><div class="line"></div></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>来源</th><th>类型</th><th>能拿到什么</th><th>状态</th><th>链接</th></tr>
+        </thead>
+        <tbody id="sourceRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>用于游戏 / 视频的正确姿势</h2><span>合规优先，避免成品上线被下架</span><div class="line"></div></div>
+    <div class="steps">
+      <div class="step">
+        <b>1. 只取「风格」不取「资产」</b>
+        <p>记录铠甲结构、配色、纹样、场景色调与镜头语言，用自己或外包的原创模型复刻气质；不要把你提取的模型、贴图直接放进要发布的游戏或视频成片。</p>
+      </div>
+      <div class="step">
+        <b>2. 个人研究留在本机</b>
+        <p>在 WeGame 安装目录内自行查看资源属于本地研究范畴，请勿上传网盘、二次分发或用于商业素材库。引擎与格式需按实际文件判断，工具选型（AssetStudio / FModel / UE Viewer）取决于客户端打包方式。</p>
+      </div>
+      <div class="step">
+        <b>3. 商用先拿授权</b>
+        <p>需要模型、原画、音乐用于商业项目时，联系腾讯游戏商务 / 北极光工作室取得书面授权；或改用 CC0、可商用素材库按同风格重建。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>索引整理：基于公开搜索结果与官方页面字段，未转存任何图片或模型文件。</span>
+    <span>·</span>
+    <span>《刀锋铁骑》© 腾讯 / 北极光工作室，相关名称与素材版权归原权利人所有。</span>
+  </footer>
+</div>
+
+<script>
+  var CLASS_OF = {
+    '赵云': '先锋', '潘璋': '先锋',
+    '甘宁': '神射', '丁奉': '神射', '乐进': '神射', '黄忠': '神射',
+    '李典': '神射', '徐盛': '神射', '孙尚香': '神射', '李严': '神射', '朱然': '神射',
+    '提图斯': '重装盾矛（罗马）'
+  };
+
+  var HEROES = [
+    { name: '赵云', cls: '先锋', weapon: '长枪', note: '首测十大武将之一，官方宣传主形象，ChinaJoy 曾展出等身雕像。' },
+    { name: '夏侯霸', cls: '待核实', weapon: '待核实', note: '官方公布名将名单中出现，职业与武器需按版本核对。' },
+    { name: '曹洪', cls: '待核实', weapon: '待核实', note: '官方公布名将名单中出现。' },
+    { name: '曹仁', cls: '待核实', weapon: '待核实', note: '首测评测中已开放的名将之一。' },
+    { name: '张辽', cls: '待核实', weapon: '待核实', note: '首测评测中已开放的名将之一。' },
+    { name: '姜维', cls: '待核实', weapon: '待核实', note: '官方公布名将名单中出现。' },
+    { name: '凌统', cls: '待核实', weapon: '待核实', note: '官方公布名将名单中出现。' },
+    { name: '乐进', cls: '神射', weapon: '弓 / 弩', note: '百科神射武将名单收录。' },
+    { name: '甘宁', cls: '神射', weapon: '弓 / 弩', note: '百科神射武将名单收录。' },
+    { name: '丁奉', cls: '神射', weapon: '弓 / 弩', note: '百科神射武将名单收录。' },
+    { name: '黄忠', cls: '神射', weapon: '弓 / 弩', note: '百科神射武将名单收录。' },
+    { name: '李典', cls: '神射', weapon: '弓 / 弩', note: '百科神射武将名单收录。' },
+    { name: '徐盛', cls: '神射', weapon: '弓 / 弩', note: '百科神射武将名单收录。' },
+    { name: '孙尚香', cls: '神射', weapon: '弓 / 弩', note: '百科神射武将名单收录，女性武将建模参考首选。' },
+    { name: '李严', cls: '神射', weapon: '弓 / 弩', note: '百科神射武将名单收录。' },
+    { name: '朱然', cls: '神射', weapon: '弓 / 弩', note: '百科神射武将名单收录。' },
+    { name: '潘璋', cls: '先锋', weapon: '青龙偃月刀', note: '官方介绍：攻击范围与移速优秀，擅长中距离近战。' },
+    { name: '提图斯', cls: '重装盾矛（罗马）', weapon: '厚盾 + 铁矛', note: '罗马阵营武将，防御与大范围杀伤兼备。' },
+    { name: '蔡琰', cls: '待核实', weapon: '胡笳', note: '才女设定，官方 2016 年新职业与武将发布稿中出现。' }
+  ];
+
+  var WEAPONS = [
+    { name: '单手刀', cat: '主武器', note: '先锋基础刀，挥砍 / 格挡动作组最完整，模型面数与骨骼绑定参考价值高。' },
+    { name: '双手剑', cat: '主武器', note: '陷阵系核心，长挥砍轨迹与重量感明显。' },
+    { name: '长枪', cat: '主武器', note: '赵云等枪将使用，突刺与横扫两套动作。' },
+    { name: '戟', cat: '主武器', note: '长杆重武，勾、劈、扫复合招式。' },
+    { name: '棍', cat: '主武器', note: '长杆钝器，攻击范围与硬直表现突出。' },
+    { name: '弓', cat: '主武器 · 神射', note: '强弓流，需蓄力与抛物线预判。' },
+    { name: '弩', cat: '主武器 · 神射', note: '劲弩流，直射弹道、换弹节奏慢。' },
+    { name: '盾', cat: '副武器', note: '盾卫核心防具，多为防御型器具，附带盾击。' },
+    { name: '飞刀', cat: '辅助武器', note: '出其不意的远程必杀伤害，可补充收尾镜头。' },
+    { name: '飞斧', cat: '辅助武器', note: '与飞刀同属辅助投掷，模型轻量、适合批量出图。' }
+  ];
+
+  var SCENES = [
+    {
+      name: '城镇场景', tag: '官方视频',
+      desc: '官方城镇宣传片展示街市、铁匠铺、营房等生活化场景，适合提取建筑结构与光照氛围作为参考。',
+      link: 'http://game.qq.com/webplat/info/news_version3/128/3294/3321/3322/m2614/201503/311213.shtml',
+      linkText: '腾讯游戏 · 城镇视频首曝'
+    },
+    {
+      name: '古战场 / 城池', tag: '媒体图集',
+      desc: '媒体评测与图集中包含城墙、关隘、荒城残垣等战场远景，多为高画质截图。',
+      link: 'http://ol.gamersky.com/news/201504/553664.shtml',
+      linkText: '游民星空 · 评测图集'
+    },
+    {
+      name: '场景原画', tag: '新闻稿',
+      desc: '官方「新原画曝光 人设场景各种惊艳」类稿件，可拿到美术定调与色彩脚本。',
+      link: 'https://huaban.com/boards/52222144',
+      linkText: '花瓣 · 刀锋铁骑原画板（聚合）'
+    },
+    {
+      name: '美术制作思路', tag: '访谈',
+      desc: '北极光美术团队谈中式铠甲结构、历史考据与场景色彩，做原创复刻时最有价值的一份文字资料。',
+      link: 'https://m.cr173.com/w/28446',
+      linkText: '腾讯 × Havok · 中式美术锻造'
+    }
+  ];
+
+  var SOURCES = [
+    { name: 'WeGame 商店页', type: '官方', gain: '基础信息、发行日期、开发商、宣传图', state: '在线', url: 'https://www.wegame.com.cn/store/59' },
+    { name: '刀锋铁骑官网', type: '官方', gain: '武将资料、原画、场景介绍（可能已下线）', state: '可能失效', url: 'http://t7.qq.com/' },
+    { name: '官方论坛', type: '官方', gain: '玩家截图、模型展示帖', state: '可能失效', url: 'http://t7.gamebbs.qq.com/' },
+    { name: '腾讯游戏新闻 · 新职业与武将', type: '官方', gain: '力士 / 刺客 / 提图斯 / 蔡琰 设定', state: '在线', url: 'http://game.qq.com/webplat/info/news_version3/128/3294/3321/3322/m2614/201608/497217.shtml' },
+    { name: '腾讯游戏新闻 · 城镇视频', type: '官方', gain: '场景视频、建筑与光照参考', state: '在线', url: 'http://game.qq.com/webplat/info/news_version3/128/3294/3321/3322/m2614/201503/311213.shtml' },
+    { name: '腾讯游戏新闻 · ChinaJoy', type: '官方', gain: '赵云雕像、展台角色立绘', state: '在线', url: 'http://game.qq.com/webplat/info/news_version3/128/3294/3321/3322/m2614/201508/366160.shtml' },
+    { name: '17173 独家解密', type: '媒体', gain: '名将列表、奇行职业玩法', state: '在线', url: 'http://news.17173.com/zt/2015/t7/index.html' },
+    { name: '百科词条', type: '媒体', gain: '职业细分、神射武将名单、武器分类', state: '在线', url: 'https://m.baike.com/wiki/%E5%88%80%E9%94%8B%E9%93%81%E9%AA%91/9188137' },
+    { name: '游迅网 · 名将觉醒', type: '媒体', gain: '四大职业与 11 兵种、PVP/PVE 武将划分', state: '在线', url: 'https://m.yxdown.com/pcarticle/296872.html' },
+    { name: '新浪游戏 · 10 武将截图', type: '媒体', gain: '首测十大武将高清截图', state: '在线', url: 'http://games.sina.com.cn/ng/wt7/?from=wap' },
+    { name: '游民星空 · 评测', type: '媒体', gain: '五大职业与武器系统拆解', state: '在线', url: 'http://ol.gamersky.com/news/201504/553664.shtml' },
+    { name: '52PK · 首测评测', type: '媒体', gain: '首测武将与战斗表现描述', state: '在线', url: 'https://m.52pk.com/xin/list/201405/6040142.shtml' },
+    { name: '花瓣原画板', type: '聚合', gain: '玩家整理的原画与截图索引（二次聚合）', state: '在线', url: 'https://huaban.com/boards/52222144' }
+  ];
+
+  var cat = '全部';
+  var keyword = '';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function matched(text) {
+    if (!keyword) return true;
+    return String(text).toLowerCase().indexOf(keyword) > -1;
+  }
+
+  function weaponCard(w) {
+    return '<article class="card">' +
+      '<div class="row"><h3>' + esc(w.name) + '</h3><span class="tag blue">' + esc(w.cat) + '</span></div>' +
+      '<p>' + esc(w.note) + '</p>' +
+    '</article>';
+  }
+
+  function sceneCard(s) {
+    return '<article class="card" data-cat="场景">' +
+      '<div class="row"><h3>' + esc(s.name) + '</h3><span class="tag green">' + esc(s.tag) + '</span></div>' +
+      '<p>' + esc(s.desc) + '</p>' +
+      '<a class="go" href="' + esc(s.link) + '" target="_blank" rel="noopener">' + esc(s.linkText) + ' →</a>' +
+    '</article>';
+  }
+
+  function renderHeroes() {
+    var list = HEROES.filter(function (h) {
+      return matched(h.name) || matched(h.cls) || matched(h.weapon) || matched(h.note);
+    });
+    var box = document.getElementById('heroCards');
+    if (!list.length) { box.innerHTML = '<div class="empty">没有匹配的武将，试试「赵云」「神射」</div>'; return 0; }
+    box.innerHTML = list.map(function (h) {
+      var known = h.cls !== '待核实';
+      return '<article class="card">' +
+        '<div class="row"><h3>' + esc(h.name) + '</h3>' +
+        '<span class="tag ' + (known ? '' : 'gray') + '">' + esc(h.cls) + '</span></div>' +
+        '<div class="kv"><b>武器</b><span>' + esc(h.weapon) + '</span></div>' +
+        '<p>' + esc(h.note) + '</p>' +
+        '<a class="go" href="https://m.baike.com/wiki/%E5%88%80%E9%94%8B%E9%93%81%E9%AA%91/9188137" target="_blank" rel="noopener">资料入口 →</a>' +
+      '</article>';
+    }).join('');
+    return list.length;
+  }
+
+  function renderWeapons() {
+    var list = WEAPONS.filter(function (w) { return matched(w.name) || matched(w.cat) || matched(w.note); });
+    var box = document.getElementById('weaponCards');
+    box.innerHTML = list.length ? list.map(weaponCard).join('') : '<div class="empty">没有匹配的武器</div>';
+    return list.length;
+  }
+
+  function renderScenes() {
+    var list = SCENES.filter(function (s) { return matched(s.name) || matched(s.tag) || matched(s.desc); });
+    var box = document.getElementById('sceneCards');
+    box.innerHTML = list.length ? list.map(sceneCard).join('') : '<div class="empty">没有匹配的场景来源</div>';
+    return list.length;
+  }
+
+  function renderSources() {
+    var list = SOURCES.filter(function (s) { return matched(s.name) || matched(s.type) || matched(s.gain); });
+    document.getElementById('sourceRows').innerHTML = list.map(function (s) {
+      return '<tr><td>' + esc(s.name) + '</td><td class="mono">' + esc(s.type) + '</td><td>' + esc(s.gain) + '</td>' +
+        '<td><span class="tag ' + (s.state === '在线' ? 'green' : 'gray') + '">' + esc(s.state) + '</span></td>' +
+        '<td><a href="' + esc(s.url) + '" target="_blank" rel="noopener">打开</a></td></tr>';
+    }).join('') || '<tr><td colspan="5" class="empty">没有匹配的来源</td></tr>';
+    document.getElementById('sources').textContent = list.length;
+    return list.length;
+  }
+
+  function sectionVisible(name, count) {
+    var el = document.querySelector('section[data-sec="' + name + '"]');
+    if (!el) return;
+    var visible = keyword ? count > 0 : (cat === '全部' || cat === name) && count > 0;
+    el.style.display = visible ? '' : 'none';
+  }
+
+  function render() {
+    var heroes = renderHeroes();
+    var weapons = renderWeapons();
+    var scenes = renderScenes();
+    var sources = renderSources();
+
+    sectionVisible('角色', heroes);
+    sectionVisible('武器', weapons);
+    sectionVisible('场景', scenes);
+    sectionVisible('来源', sources);
+
+    document.getElementById('total').textContent = String(HEROES.length + WEAPONS.length + SCENES.length);
+    document.getElementById('hint').textContent = keyword
+      ? '关键词：' + keyword + ' · 命中 ' + (heroes + weapons + scenes + sources) + ' 条'
+      : (cat === '全部' ? '按分类或关键词筛选' : '当前分类：' + cat);
+  }
+
+  document.getElementById('tabs').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-cat]');
+    if (!btn) return;
+    [].slice.call(this.querySelectorAll('button')).forEach(function (b) { b.classList.remove('on'); });
+    btn.classList.add('on');
+    cat = btn.getAttribute('data-cat');
+    render();
+  });
+
+  document.getElementById('q').addEventListener('input', function () {
+    keyword = this.value.trim().toLowerCase();
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>

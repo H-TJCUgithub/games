@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>铁骑 · 原创美术资产包</title>
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#12161b; --line:rgba(255,255,255,.09);
+    --gold:#d8a24a; --gold2:#f0c987; --red:#a33a2a;
+    --t1:#f2ede3; --t2:rgba(242,237,227,.68); --t3:rgba(242,237,227,.42);
+    --mono:"Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(1200px 600px at 50% -10%,#1a2026,#0b0d10 60%);color:var(--t1);
+    font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  header{padding:56px 32px 28px;max-width:1320px;margin:0 auto}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+  h1{font-size:40px;letter-spacing:2px;margin:12px 0 10px;font-weight:700}
+  h1 em{font-style:normal;color:var(--gold2)}
+  .sub{color:var(--t2);font-size:14px;line-height:1.9;max-width:820px}
+  .note{margin-top:14px;font-size:12px;color:var(--t3);border-left:2px solid var(--gold);padding-left:10px;line-height:1.8}
+
+  .spec{max-width:1320px;margin:26px auto 0;padding:0 32px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .spec-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .spec-card h3{font-size:12px;letter-spacing:2px;color:var(--gold);font-weight:600;margin-bottom:12px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;color:var(--t2)}
+  .chip i{width:16px;height:16px;border-radius:4px;border:1px solid rgba(255,255,255,.18);display:block}
+  .spec-card ul{list-style:none;font-size:12px;color:var(--t2);line-height:2}
+  .spec-card li b{color:var(--t1);font-weight:500}
+
+  .toolbar{max-width:1320px;margin:34px auto 0;padding:0 32px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .tab{border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--t2);
+    padding:8px 16px;border-radius:8px;font-size:12.5px;cursor:pointer;transition:.18s}
+  .tab:hover{color:var(--t1);border-color:rgba(216,162,74,.4)}
+  .tab.on{background:rgba(216,162,74,.14);border-color:rgba(216,162,74,.6);color:var(--gold2)}
+  .count{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--t3)}
+
+  main{max-width:1320px;margin:0 auto;padding:20px 32px 80px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+  .card:hover{border-color:rgba(216,162,74,.45);transform:translateY(-2px)}
+  .thumb{position:relative;background:#08090b;cursor:zoom-in}
+  .thumb img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+  .card.wide .thumb img{aspect-ratio:16/9}
+  .badge{position:absolute;left:10px;top:10px;font-family:var(--mono);font-size:10px;
+    padding:3px 7px;border-radius:4px;background:rgba(8,9,11,.72);border:1px solid var(--line);color:var(--gold2)}
+  .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .title{display:flex;align-items:baseline;gap:8px}
+  .title h2{font-size:15.5px;font-weight:600}
+  .title span{font-family:var(--mono);font-size:10px;color:var(--t3)}
+  .desc{font-size:12.5px;line-height:1.85;color:var(--t2);flex:1}
+  .keys{display:flex;gap:6px;flex-wrap:wrap}
+  .key{font-size:10.5px;color:var(--t3);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+  .actions{display:flex;gap:8px;margin-top:2px}
+  .btn{flex:1;text-align:center;font-size:12px;padding:7px 10px;border-radius:7px;border:1px solid var(--line);
+    color:var(--t2);background:rgba(255,255,255,.02);cursor:pointer;transition:.18s}
+  .btn:hover{color:var(--gold2);border-color:rgba(216,162,74,.5)}
+  .btn.primary{background:rgba(216,162,74,.14);border-color:rgba(216,162,74,.45);color:var(--gold2)}
+
+  .lightbox{position:fixed;inset:0;background:rgba(5,6,8,.94);display:none;align-items:center;justify-content:center;
+    z-index:50;padding:30px;flex-direction:column;gap:12px}
+  .lightbox.on{display:flex}
+  .lightbox img{max-width:94vw;max-height:82vh;border-radius:8px;border:1px solid var(--line)}
+  .lightbox .lb-bar{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--t2)}
+  .lightbox .lb-bar b{color:var(--gold2);font-weight:500}
+  footer{max-width:1320px;margin:0 auto;padding:0 32px 60px;color:var(--t3);font-size:11.5px;line-height:2}
+  @media(max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}.spec{grid-template-columns:1fr}header h1{font-size:30px}}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}main,header,.spec,.toolbar,footer{padding-left:18px;padding-right:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Original Art Pack · Cold Weapon Cavalry Warfare</div>
+  <h1>铁骑 · <em>原创美术资产包</em></h1>
+  <p class="sub">按「中式冷兵器骑战」的视觉语汇制作的原创资产：四职业建模三视图、武器设计图、战斗特效设计图、场景概念图。用于建模参考、特效制作、场景搭建与视频分镜，风格统一，可直接进流程。</p>
+  <p class="note">本包为原创设计，不含《刀锋铁骑》或任何商业游戏的原始模型、贴图与序列帧；造型、比例、纹样均为新设计，仅共享题材与美术语言。AI 生成图右下角带「AI生成」水印。</p>
+</header>
+
+<section class="spec">
+  <div class="spec-card">
+    <h3>色板 / PALETTE</h3>
+    <div class="chips">
+      <span class="chip"><i style="background:#10141a"></i>#10141A 夜蓝</span>
+      <span class="chip"><i style="background:#2a3138"></i>#2A3138 甲钢</span>
+      <span class="chip"><i style="background:#d8a24a"></i>#D8A24A 鎏金</span>
+      <span class="chip"><i style="background:#a33a2a"></i>#A33A2A 战红</span>
+      <span class="chip"><i style="background:#e8e2d4"></i>#E8E2D4 雪光</span>
+      <span class="chip"><i style="background:#4a5d52"></i>#4A5D52 苔绿</span>
+    </div>
+  </div>
+  <div class="spec-card">
+    <h3>材质 / MATERIALS</h3>
+    <ul>
+      <li><b>甲片</b>：做旧钢，边缘磨亮，凹处积尘</li>
+      <li><b>札甲</b>：皮革编绳，横向叠压 40%</li>
+      <li><b>木盾</b>：红漆起皮，露木纹与铁盾心</li>
+      <li><b>布料</b>：粗麻、褪色战红、破边</li>
+      <li><b>金属件</b>：青铜铆钉、锻铁箍</li>
+    </ul>
+  </div>
+  <div class="spec-card">
+    <h3>规范 / SPEC</h3>
+    <ul>
+      <li><b>比例</b>：7.5 头身写实，肩宽 2.3 头</li>
+      <li><b>甲片尺寸</b>：8–12 cm，三层叠压</li>
+      <li><b>光比</b>：火把 2700K 暖侧逆 vs 天光 6500K</li>
+      <li><b>输出</b>：三视图 4:3 / 场景 16:9 / 特效黑底</li>
+    </ul>
+  </div>
+</section>
+
+<div class="toolbar">
+  <button class="tab on" data-cat="all">全部</button>
+  <button class="tab" data-cat="char">角色建模</button>
+  <button class="tab" data-cat="weapon">武器</button>
+  <button class="tab" data-cat="vfx">特效</button>
+  <button class="tab" data-cat="scene">场景</button>
+  <span class="count" id="count"></span>
+</div>
+
+<main><div class="grid" id="grid"></div></main>
+
+<div class="lightbox" id="lightbox">
+  <img id="lbImg" alt="" />
+  <div class="lb-bar"><b id="lbTitle"></b><span id="lbMeta"></span><a class="btn" id="lbDownload" download>下载原图</a></div>
+</div>
+
+<footer>
+  使用建议：三视图可用于建模比例与甲片分区；武器图可按部件拆分做低模；特效图按四段拆序列帧（起手 / 命中 / 余波 / 消散）；场景图用于气氛与调色参考。<br />
+  商用前请核对所用图像生成服务的条款；本包不授予任何第三方 IP 的使用权。
+</footer>
+
+<script>
+const ITEMS = [
+  { cat:'char', title:'先锋 · 重甲刀盾', file:'characters/vanguard_turnaround.jpg', badge:'三视图', wide:false,
+    desc:'札甲 + 青铜铆钉 + 红缨铁盔，圆盾红漆起皮、铁盾心凸起。建模重点：肩甲三层叠压、腰甲分片可动、盾背双皮带。',
+    keys:['7.5 头身','甲片 8–12cm','盾径 60cm'] },
+  { cat:'char', title:'骠骑 · 具装骑将', file:'characters/cavalry_turnaround.jpg', badge:'人 + 马', wide:false,
+    desc:'人马俱甲：马面甲、当胸、搭后三段式；骑将面甲可开合，持马槊。建模重点：马甲与马体分离绑定，冲锋时披甲与缨络摆动。',
+    keys:['马肩高 1.45m','马甲三段','槊长 3.2m'] },
+  { cat:'char', title:'神射 · 轻甲角弓', file:'characters/archer_turnaround.jpg', badge:'三视图', wide:false,
+    desc:'皮甲外覆局部钢片，暗红兜帽与破边披风；角弓反曲、箭囊右腰。建模重点：披风分段骨骼、拉弓时肩甲不穿模。',
+    keys:['角弓 1.2m','箭囊 24 支','披风 3 段'] },
+  { cat:'char', title:'奇行 · 随军医者', file:'characters/medic_turnaround.jpg', badge:'三视图', wide:false,
+    desc:'布袍外罩轻甲，药箱背带、银针卷、药囊、短兵。建模重点：药箱与背带受力形变、袍摆开衩便于跑动。',
+    keys:['药箱 30cm','袍摆开衩','布甲 2 层'] },
+
+  { cat:'weapon', title:'单手刀 + 红漆圆盾', file:'weapons/blade_shield_sheet.jpg', badge:'多角度', wide:false,
+    desc:'直刃单刀，皮革缠柄、铁护手；盾面褪色红漆纹样 + 铁盾心。含刀身、刀柄、盾正/背多角度与材质特写。',
+    keys:['刀长 90cm','盾径 60cm','铁心 12cm'] },
+  { cat:'weapon', title:'长柄：枪 / 槊 / 戟 / 棍', file:'weapons/polearm_sheet.jpg', badge:'多角度', wide:false,
+    desc:'步战长枪、骑战马槊（带护手盘）、戟（月牙侧刃）、齐眉棍，附枪头与鐏部特写，可直接拆件做低模。',
+    keys:['枪 2.4m','槊 3.2m','戟 2.8m'] },
+  { cat:'weapon', title:'角弓 / 弩 / 箭囊', file:'weapons/bow_crossbow_sheet.jpg', badge:'多角度', wide:false,
+    desc:'角弓（角+筋+桦皮复合）、木臂弩、皮箭囊与铁镞羽箭；含弓开/收两种形态与箭羽特写，适合做射箭动作参考。',
+    keys:['弓 1.2m','弩 0.7m','箭 0.8m'] },
+  { cat:'weapon', title:'飞刀 / 手斧 / 短兵', file:'weapons/throwing_sheet.jpg', badge:'多角度', wide:false,
+    desc:'三支平衡飞刀、单手小斧、骨柄短兵；含刃面研磨纹与缠柄细节，对应奇行的投掷与近身副武器。',
+    keys:['飞刀 22cm','手斧 35cm','短兵 30cm'] },
+
+  { cat:'vfx', title:'刀光四型', file:'vfx/slash_vfx_sheet.jpg', badge:'序列参考', wide:false,
+    desc:'轻斩细弧、重斩宽弧带碎屑、回旋环斩、下劈带扬尘。按「起手—最亮—拖尾—消散」拆 4 帧即可做序列图。',
+    keys:['暖白金','加法混合','4 帧循环'] },
+  { cat:'vfx', title:'箭雨齐射', file:'vfx/arrow_rain_vfx_sheet.jpg', badge:'序列参考', wide:false,
+    desc:'箭群拖尾飞行、落地扬尘、中盾火星、余尘滞留。建议箭矢用实例化 + 拖尾贴图，命中点做 0.3 秒火星。',
+    keys:['拖尾 0.15s','命中火星','余尘 1.2s'] },
+  { cat:'vfx', title:'骑冲扬尘', file:'vfx/cavalry_dust_vfx_sheet.jpg', badge:'序列参考', wide:false,
+    desc:'雪粉、土尘长尾、泥石爆点、逆光低雾四种地表反馈，对应雪原与关隘两套地表材质。',
+    keys:['雪 / 土双版','蹄点触发','低雾补光'] },
+  { cat:'vfx', title:'破门四阶段', file:'vfx/gate_break_vfx_sheet.jpg', badge:'序列参考', wide:false,
+    desc:'木裂渗尘 → 木屑爆散 → 铁件火星 → 烟尘余烬，正好对应城门耐久的分段受击与最终倒塌。',
+    keys:['裂 / 爆 / 火星 / 烟','4 阶段','震屏配合'] },
+
+  { cat:'scene', title:'雪原骑战冲锋', file:'scenes/scene_snow_charge.jpg', badge:'16:9', wide:true,
+    desc:'拂晓万骑冲锋，雪雾逆光、马匹剪影层次分明。适合开场大场面与慢动作镜头的气氛参考。',
+    keys:['冷调','逆光','大雪雾'] },
+  { cat:'scene', title:'关隘攻坚', file:'scenes/scene_pass_siege.jpg', badge:'16:9', wide:true,
+    desc:'悬崖石城、云梯与火盆、金橙落照，适合做攻城关卡的整体布局与光照参考。',
+    keys:['黄昏','暖冷对撞','高低差'] },
+  { cat:'scene', title:'城门破门瞬间', file:'scenes/scene_gate_breach.jpg', badge:'16:9', wide:true,
+    desc:'厚木门向内爆裂，木屑与烟尘灌入门洞，门楼守军举火把剪影。适合作为攻城高潮的分镜。',
+    keys:['爆点构图','火光','尘雾'] },
+  { cat:'scene', title:'雨夜城巷', file:'scenes/scene_rain_town.jpg', badge:'16:9', wide:true,
+    desc:'湿石反光、红灯笼、铁匠铺火星。城内巷战的灯光与材质基准，可提取灯笼与铺面元素做道具。',
+    keys:['湿面反射','灯笼暖光','窄巷'] },
+  { cat:'scene', title:'夜营点兵', file:'scenes/scene_camp_muster.jpg', badge:'16:9', wide:true,
+    desc:'火把阵列与将台俯拍、星空新月。适合章节过渡、大军集结的运镜参考。',
+    keys:['俯拍','火把阵列','星空'] },
+  { cat:'scene', title:'雪夜袭营', file:'scenes/scene_night_raid.jpg', badge:'16:9', wide:true,
+    desc:'雪夜突袭营地：帐篷、木栅、火盆与冲入的骑兵剪影，蓝夜配暖火，适合做夜战关卡主视觉。',
+    keys:['蓝夜','暖火点缀','雪粒'] }
+];
+
+const grid = document.getElementById('grid');
+const countEl = document.getElementById('count');
+let cat = 'all';
+
+function render(){
+  const list = ITEMS.filter(i => cat === 'all' || i.cat === cat);
+  countEl.textContent = list.length + ' / ' + ITEMS.length + ' 张';
+  grid.innerHTML = list.map((it, idx) => `
+    <article class="card ${it.wide ? 'wide' : ''}">
+      <div class="thumb" data-idx="${ITEMS.indexOf(it)}">
+        <img src="${it.file}" alt="${it.title}" loading="lazy" />
+        <span class="badge">${it.badge}</span>
+      </div>
+      <div class="body">
+        <div class="title"><h2>${it.title}</h2><span>${it.cat.toUpperCase()}</span></div>
+        <p class="desc">${it.desc}</p>
+        <div class="keys">${it.keys.map(k => `<span class="key">${k}</span>`).join('')}</div>
+        <div class="actions">
+          <a class="btn primary" href="${it.file}" download>下载原图</a>
+          <button class="btn" data-copy="${it.title}">复制用途说明</button>
+        </div>
+      </div>
+    </article>`).join('');
+}
+
+grid.addEventListener('click', e => {
+  const copyBtn = e.target.closest('[data-copy]');
+  if (copyBtn){
+    const it = ITEMS.find(i => i.title === copyBtn.dataset.copy);
+    const text = it.title + '：' + it.desc + '（参数：' + it.keys.join(' / ') + '）';
+    navigator.clipboard.writeText(text).then(() => {
+      copyBtn.textContent = '已复制';
+      setTimeout(() => copyBtn.textContent = '复制用途说明', 1200);
+    });
+    return;
+  }
+  const thumb = e.target.closest('.thumb');
+  if (thumb) openLightbox(ITEMS[Number(thumb.dataset.idx)]);
+});
+
+function openLightbox(it){
+  document.getElementById('lbImg').src = it.file;
+  document.getElementById('lbTitle').textContent = it.title;
+  document.getElementById('lbMeta').textContent = it.badge + ' · ' + it.keys.join(' / ');
+  const dl = document.getElementById('lbDownload');
+  dl.href = it.file;
+  dl.setAttribute('download', it.file.split('/').pop());
+  document.getElementById('lightbox').classList.add('on');
+}
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target.id === 'lightbox' || e.target.id === 'lbImg') {
+    if (e.target.id === 'lightbox') document.getElementById('lightbox').classList.remove('on');
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('on');
+});
+
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+  t.classList.add('on');
+  cat = t.dataset.cat;
+  render();
+}));
+
+render();
+</script>
+</body>
+</html>

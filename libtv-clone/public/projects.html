@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>我的项目 - LibTV</title>
+<meta name="description" content="LibTV 项目列表：画布、对话与代码成片项目统一管理。" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/style.css?v=4" />
+</head>
+<body>
+
+<div class="page">
+
+  <header class="hdr">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M13.5 2 4 14h6l-1.5 8L20 10h-6.5z"/></svg></span>
+      <span class="logo-text">Lib<span>TV</span></span>
+    </a>
+    <nav class="hdr-nav">
+      <a href="index.html">创作精选</a>
+      <a href="projects.html" class="active">我的项目</a>
+      <a href="arena.html">模型竞技场</a>
+      <a href="creator.html">创作者</a>
+    </nav>
+    <div class="hdr-right">
+      <button class="btn-member">
+        <svg viewBox="0 0 24 24"><path d="m12 3 3.2 6.3 6.8 1-4.9 4.8 1.2 6.9-6.3-3.3-6.3 3.3 1.2-6.9L2 10.3l6.8-1z"/></svg>
+        开通会员
+      </button>
+      <button class="btn-signup">注册 / 登录</button>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <div class="ph-text">
+      <h1>我的项目</h1>
+      <p>共 8 个项目 · 最近一次保存在 3 分钟前。画布、对话与代码成片项目都在这里统一管理。</p>
+    </div>
+    <div class="ph-actions">
+      <button class="btn-secondary">导入</button>
+      <a class="btn-primary" href="workspace.html">新建画布</a>
+    </div>
+  </div>
+
+  <div class="proj-toolbar">
+    <div class="seg-tabs-sm">
+      <button class="active" data-filter="全部">全部</button>
+      <button data-filter="画布">画布</button>
+      <button data-filter="对话">对话</button>
+      <button data-filter="代码">代码</button>
+    </div>
+    <div class="feed-search" style="margin-left:8px">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="text" id="projSearch" placeholder="搜索项目名称" />
+    </div>
+    <span class="spacer"></span>
+    <button class="btn-ghost">最近编辑</button>
+    <button class="btn-ghost">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      筛选
+    </button>
+  </div>
+
+  <div class="proj-grid" id="projGrid"></div>
+</div>
+
+<script src="assets/js/api.js?v=4"></script>
+<script src="assets/js/render.js?v=4"></script>
+<script src="assets/js/app.js?v=4"></script>
+</body>
+</html>

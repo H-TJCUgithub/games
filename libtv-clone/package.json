@@ -1,0 +1,13 @@
+{
+  "name": "libtv-clone",
+  "version": "3.0.0",
+  "private": true,
+  "description": "LibTV 复刻站（站内真实账号 / 项目 / 素材 / 出片服务）",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  }
+}

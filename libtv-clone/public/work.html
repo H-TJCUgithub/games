@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>作品详情 - LibTV</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/style.css?v=4" />
+</head>
+<body>
+
+<div class="page">
+
+  <header class="hdr">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M13.5 2 4 14h6l-1.5 8L20 10h-6.5z"/></svg></span>
+      <span class="logo-text">Lib<span>TV</span></span>
+    </a>
+    <div class="hdr-right">
+      <button class="btn-member">
+        <svg viewBox="0 0 24 24"><path d="m12 3 3.2 6.3 6.8 1-4.9 4.8 1.2 6.9-6.3-3.3-6.3 3.3 1.2-6.9L2 10.3l6.8-1z"/></svg>
+        开通会员
+      </button>
+      <button class="btn-signup">注册 / 登录</button>
+    </div>
+  </header>
+
+  <div class="watch" id="watchRoot">
+    <div class="breadcrumb">
+      <a href="index.html">创作精选</a><span class="sp">/</span><span id="wTag">专业影视</span>
+    </div>
+
+    <div class="player" id="playerBox">
+      <img class="cover" id="wCover" src="" alt="" />
+      <span class="play-hint">封面预览 · 点击播放演示片段</span>
+      <div class="player-overlay">
+        <button class="big-play" id="bigPlay" aria-label="播放">
+          <svg viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></svg>
+        </button>
+      </div>
+      <div class="player-bar">
+        <span id="pCur">00:00</span>
+        <div class="track" id="pTrack"><i id="pFill"></i></div>
+        <span id="wDuration">02:14</span>
+        <div class="pbar-actions">
+          <button id="pVol" aria-label="音量">
+            <svg viewBox="0 0 24 24"><path d="M4 14V10M8 17V7M12 20V4M16 17V7M20 14V10"/></svg>
+          </button>
+          <button id="pFull" aria-label="全屏">
+            <svg viewBox="0 0 24 24"><path d="M9 3H3v6M15 3h6v6M21 15v6h-6M3 15v6h6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="watch-head">
+      <div>
+        <h1 id="wTitle">作品标题</h1>
+        <div class="watch-sub">
+          <span id="wPlays">12.4k 次播放</span>
+          <span class="sep"></span>
+          <span>由 LibTV 画布生成</span>
+          <span class="sep"></span>
+          <span>4 天前发布</span>
+        </div>
+      </div>
+      <div class="watch-actions">
+        <button class="icon-btn" id="likeBtn">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7.7a4.2 4.2 0 0 1 7 3c0 4.9-7 9.3-7 9.3z"/></svg>
+          <span id="wLikes">0</span>
+        </button>
+        <button class="icon-btn" id="favBtn">
+          <svg viewBox="0 0 24 24"><path d="m12 3.5 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 10l6.1-.9z"/></svg>
+          <span id="wFavs">0</span>
+        </button>
+        <button class="icon-btn" id="shareBtn">
+          <svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.3 10.8 7.4-4M8.3 13.2l7.4 4"/></svg>
+          <span>分享</span>
+        </button>
+        <button class="icon-btn" id="renderSame">
+          <svg viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/><circle cx="12" cy="12" r="2.6"/></svg>
+          <span>本地渲染同款</span>
+        </button>
+        <button class="btn-primary" onclick="location.href='workspace.html'">做同款</button>
+      </div>
+    </div>
+
+    <div class="author-row">
+      <img id="wAvatar" src="" alt="" />
+      <div>
+        <div class="a-name" id="wAuthor">创作者</div>
+        <div class="a-desc">LibTV 创作者 · 已发布 37 个作品</div>
+      </div>
+      <div class="a-right">
+        <button class="btn-secondary">关注</button>
+      </div>
+    </div>
+
+    <div class="tag-row">
+      <span class="tag-item brand" id="wTag2">AI 短片</span>
+      <span class="tag-item">Kling 4.5</span>
+      <span class="tag-item">电影级调色</span>
+      <span class="tag-item">雨夜霓虹</span>
+      <span class="tag-item">16:9</span>
+    </div>
+
+    <div class="prompt-box">
+      <div class="pb-title">
+        <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.5"/></svg>
+        创作提示词
+      </div>
+      <p id="wPrompt">雨夜霓虹的重庆街头，一位撑着透明雨伞的少女回眸，35mm 胶片质感，浅景深，柔光，电影级调色，慢动作。镜头从背后环绕推近至眼部特写，雨滴在伞面炸裂成细小的光斑。</p>
+    </div>
+
+    <div class="related-title">相似作品</div>
+    <div class="grid" id="relatedGrid" style="padding-top:0"></div>
+  </div>
+</div>
+
+<script src="assets/js/api.js?v=4"></script>
+<script src="assets/js/render.js?v=4"></script>
+<script src="assets/js/app.js?v=4"></script>
+</body>
+</html>
