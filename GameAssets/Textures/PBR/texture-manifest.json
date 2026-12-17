@@ -1,0 +1,189 @@
+{
+  "generatedAt": "2026-12-17T16:59:12.194Z",
+  "generator": "gen_textures.mjs v2",
+  "seamless": true,
+  "textures": [
+    {
+      "id": "M_iron_lamellar",
+      "resolution": "1024x1024",
+      "maps": {
+        "albedo": {
+          "file": "GameAssets/Textures/PBR/M_iron_lamellar/M_iron_lamellar_albedo.png",
+          "bytes": 888737
+        },
+        "normal": {
+          "file": "GameAssets/Textures/PBR/M_iron_lamellar/M_iron_lamellar_normal.png",
+          "bytes": 2420189
+        },
+        "roughness": {
+          "file": "GameAssets/Textures/PBR/M_iron_lamellar/M_iron_lamellar_roughness.png",
+          "bytes": 610257
+        },
+        "metallic": {
+          "file": "GameAssets/Textures/PBR/M_iron_lamellar/M_iron_lamellar_metallic.png",
+          "bytes": 446856
+        },
+        "ao": {
+          "file": "GameAssets/Textures/PBR/M_iron_lamellar/M_iron_lamellar_ao.png",
+          "bytes": 419843
+        }
+      }
+    },
+    {
+      "id": "M_steel_blade",
+      "resolution": "1024x1024",
+      "maps": {
+        "albedo": {
+          "file": "GameAssets/Textures/PBR/M_steel_blade/M_steel_blade_albedo.png",
+          "bytes": 555151
+        },
+        "normal": {
+          "file": "GameAssets/Textures/PBR/M_steel_blade/M_steel_blade_normal.png",
+          "bytes": 2602583
+        },
+        "roughness": {
+          "file": "GameAssets/Textures/PBR/M_steel_blade/M_steel_blade_roughness.png",
+          "bytes": 436455
+        },
+        "metallic": {
+          "file": "GameAssets/Textures/PBR/M_steel_blade/M_steel_blade_metallic.png",
+          "bytes": 45220
+        },
+        "ao": {
+          "file": "GameAssets/Textures/PBR/M_steel_blade/M_steel_blade_ao.png",
+          "bytes": 17938
+        }
+      }
+    },
+    {
+      "id": "M_leather",
+      "resolution": "512x512",
+      "maps": {
+        "albedo": {
+          "file": "GameAssets/Textures/PBR/M_leather/M_leather_albedo.png",
+          "bytes": 182483
+        },
+        "normal": {
+          "file": "GameAssets/Textures/PBR/M_leather/M_leather_normal.png",
+          "bytes": 687167
+        },
+        "roughness": {
+          "file": "GameAssets/Textures/PBR/M_leather/M_leather_roughness.png",
+          "bytes": 188483
+        },
+        "metallic": {
+          "file": "GameAssets/Textures/PBR/M_leather/M_leather_metallic.png",
+          "bytes": 842
+        },
+        "ao": {
+          "file": "GameAssets/Textures/PBR/M_leather/M_leather_ao.png",
+          "bytes": 65488
+        }
+      }
+    },
+    {
+      "id": "M_cloth",
+      "resolution": "512x512",
+      "maps": {
+        "albedo": {
+          "file": "GameAssets/Textures/PBR/M_cloth/M_cloth_albedo.png",
+          "bytes": 109063
+        },
+        "normal": {
+          "file": "GameAssets/Textures/PBR/M_cloth/M_cloth_normal.png",
+          "bytes": 167239
+        },
+        "roughness": {
+          "file": "GameAssets/Textures/PBR/M_cloth/M_cloth_roughness.png",
+          "bytes": 2182
+        },
+        "metallic": {
+          "file": "GameAssets/Textures/PBR/M_cloth/M_cloth_metallic.png",
+          "bytes": 842
+        },
+        "ao": {
+          "file": "GameAssets/Textures/PBR/M_cloth/M_cloth_ao.png",
+          "bytes": 42152
+        }
+      }
+    },
+    {
+      "id": "M_skin",
+      "resolution": "512x512",
+      "maps": {
+        "albedo": {
+          "file": "GameAssets/Textures/PBR/M_skin/M_skin_albedo.png",
+          "bytes": 156258
+        },
+        "normal": {
+          "file": "GameAssets/Textures/PBR/M_skin/M_skin_normal.png",
+          "bytes": 702598
+        },
+        "roughness": {
+          "file": "GameAssets/Textures/PBR/M_skin/M_skin_roughness.png",
+          "bytes": 174861
+        },
+        "metallic": {
+          "file": "GameAssets/Textures/PBR/M_skin/M_skin_metallic.png",
+          "bytes": 842
+        },
+        "ao": {
+          "file": "GameAssets/Textures/PBR/M_skin/M_skin_ao.png",
+          "bytes": 49721
+        }
+      }
+    },
+    {
+      "id": "M_wood",
+      "resolution": "512x512",
+      "maps": {
+        "albedo": {
+          "file": "GameAssets/Textures/PBR/M_wood/M_wood_albedo.png",
+          "bytes": 168516
+        },
+        "normal": {
+          "file": "GameAssets/Textures/PBR/M_wood/M_wood_normal.png",
+          "bytes": 674128
+        },
+        "roughness": {
+          "file": "GameAssets/Textures/PBR/M_wood/M_wood_roughness.png",
+          "bytes": 124357
+        },
+        "metallic": {
+          "file": "GameAssets/Textures/PBR/M_wood/M_wood_metallic.png",
+          "bytes": 842
+        },
+        "ao": {
+          "file": "GameAssets/Textures/PBR/M_wood/M_wood_ao.png",
+          "bytes": 77229
+        }
+      }
+    },
+    {
+      "id": "M_bronze",
+      "resolution": "512x512",
+      "maps": {
+        "albedo": {
+          "file": "GameAssets/Textures/PBR/M_bronze/M_bronze_albedo.png",
+          "bytes": 116784
+        },
+        "normal": {
+          "file": "GameAssets/Textures/PBR/M_bronze/M_bronze_normal.png",
+          "bytes": 282966
+        },
+        "roughness": {
+          "file": "GameAssets/Textures/PBR/M_bronze/M_bronze_roughness.png",
+          "bytes": 64031
+        },
+        "metallic": {
+          "file": "GameAssets/Textures/PBR/M_bronze/M_bronze_metallic.png",
+          "bytes": 82341
+        },
+        "ao": {
+          "file": "GameAssets/Textures/PBR/M_bronze/M_bronze_ao.png",
+          "bytes": 45952
+        }
+      }
+    }
+  ]
+}

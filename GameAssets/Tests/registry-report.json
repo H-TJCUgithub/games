@@ -1,0 +1,94 @@
+{
+  "generatedAt": "2026-12-17T17:02:44.620Z",
+  "root": "C:\\Users\\heshupin\\Documents\\Trae-CN\\temp_20261217_01\\GameAssets",
+  "summary": {
+    "assets": 1,
+    "passed": 1,
+    "failed": 0,
+    "totalBytes": 24.32
+  },
+  "assets": [
+    {
+      "id": "HERO_001",
+      "name": "重甲刀盾将军",
+      "type": "character.hero",
+      "status": "生产中",
+      "dir": "GameAssets/Characters/Heroes/HERO_001",
+      "files": [
+        {
+          "kind": "engine",
+          "path": "GameAssets/Characters/Heroes/HERO_001/HERO_001.glb",
+          "exists": true,
+          "size": 12689528,
+          "sha256": "074c19598399c225",
+          "signature": "签名正确"
+        },
+        {
+          "kind": "fbx",
+          "path": "GameAssets/Characters/Heroes/HERO_001/HERO_001.fbx",
+          "exists": true,
+          "size": 12391804,
+          "sha256": "6ee6d9b4500fb6b3",
+          "signature": "无签名要求"
+        },
+        {
+          "kind": "source",
+          "path": "GameAssets/SourceFiles/HERO_001/HERO_001_stage1.blend",
+          "exists": true,
+          "size": 417326,
+          "sha256": "eaed1ca02717003d",
+          "signature": "zstd 压缩 blend"
+        }
+      ],
+      "previews": [
+        {
+          "path": "GameAssets/Previews/HERO_001/HERO_001_front.png",
+          "exists": true,
+          "size": 1189034
+        },
+        {
+          "path": "GameAssets/Previews/HERO_001/HERO_001_side.png",
+          "exists": true,
+          "size": 1076041
+        },
+        {
+          "path": "GameAssets/Previews/HERO_001/HERO_001_back.png",
+          "exists": true,
+          "size": 1167895
+        },
+        {
+          "path": "GameAssets/Previews/HERO_001/HERO_001_three_quarter.png",
+          "exists": true,
+          "size": 1164839
+        }
+      ],
+      "gaps": [
+        "未绑定骨骼，无动画（阶段二待做）",
+        "面部为几何占位，未达到写实五官标准",
+        "肩三角区仍有裸皮接缝",
+        "甲片造型为直条，未表现真实札甲编缀结构",
+        "腿部与躯干比例需再校正",
+        "无 LOD0/1/2 分级",
+        "无碰撞体代理"
+      ],
+      "blockers": [
+        "本机无雕刻工作流（ZBrush/Blender 雕刻需人工），程序化脚本无法达到写实面部与布料褶皱",
+        "若需写实级角色，需接入 3D 生成服务（Meshy/Tripo/混元3D）或人工建模，二者均需凭证或人力"
+      ],
+      "result": "通过"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "unreferencedFiles": {
+    "total": 44,
+    "byExtension": {
+      ".json": 3,
+      ".jpg": 1,
+      ".blend1": 1,
+      ".png": 35,
+      ".py": 2,
+      ".mjs": 2
+    }
+  }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GameAssets · 资产预览</title>
+<style>
+  :root{--bg:#0a0d11;--panel:#121820;--line:rgba(200,160,90,.18);--gold:#d8a24a;--txt:#e6e0d4;--dim:#8b939e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;padding:28px}
+  h1{font-size:20px;font-weight:600;letter-spacing:.04em}
+  h1 em{font-style:normal;font-size:11px;color:var(--dim);letter-spacing:.3em;margin-left:10px}
+  .meta{font-size:12px;color:var(--dim);margin:8px 0 22px;line-height:1.8}
+  .stat{display:inline-block;margin-right:18px}
+  .stat b{color:var(--gold);font-size:15px;margin-left:4px}
+  .asset{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:20px}
+  .head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .head h2{font-size:16px}
+  .badge{font-size:11px;padding:2px 8px;border-radius:5px;background:rgba(216,162,74,.16);color:var(--gold);border:1px solid rgba(216,162,74,.3)}
+  .badge.warn{background:rgba(210,90,70,.15);color:#e08a76;border-color:rgba(210,90,70,.35)}
+  .tier{font-size:11px;color:var(--dim)}
+  .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+  .shots img{width:100%;border-radius:8px;background:#0e1219;display:block}
+  .tech{font-size:12px;color:#a9b0ba;line-height:1.9;display:grid;grid-template-columns:repeat(2,1fr);gap:2px 24px}
+  .tech b{color:var(--txt);font-weight:500}
+  ul{margin:10px 0 0 18px;font-size:12px;color:#a9b0ba;line-height:1.85}
+  ul.warn li{color:#d9988a}
+  .section-t{font-size:12px;color:var(--dim);letter-spacing:.16em;margin-top:16px}
+  @media(max-width:860px){.shots{grid-template-columns:repeat(2,1fr)}.tech{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>GAMEASSETS <em>ASSET LIBRARY</em></h1>
+<div class="meta" id="meta">读取注册表…</div>
+<div id="list"></div>
+
+<script>
+fetch('../AssetRegistry.json').then(r => r.json()).then(reg => {
+  const s = reg.summary;
+  document.getElementById('meta').innerHTML =
+    `<span class="stat">资产总数<b>${s.assets}</b></span>` +
+    `<span class="stat">校验通过<b>${s.passed}</b></span>` +
+    `<span class="stat">校验失败<b>${s.failed}</b></span>` +
+    `<span class="stat">声明文件量<b>${s.totalBytes} MB</b></span>` +
+    `<span class="stat">生成时间<b>${reg.generatedAt.slice(0,19).replace('T',' ')}</b></span>`;
+
+  document.getElementById('list').innerHTML = reg.assets.map(a => `
+    <div class="asset">
+      <div class="head">
+        <h2>${a.id} · ${a.name}</h2>
+        <span class="badge ${a.status === '验收通过' ? '' : 'warn'}">${a.status}</span>
+        <span class="tier">${{'character.hero':'英雄角色'}[a.type] || a.type}</span>
+      </div>
+      <div class="shots">${(a.previews||[]).map(p =>
+        `<img src="../../${p.path.split('GameAssets/')[1]}" alt="">`).join('')}</div>
+      <div class="tech">
+        ${(a.files||[]).map(f => `<div><b>${f.kind}</b> ${f.path.split('/').pop()} · ${(f.size/1024/1024).toFixed(1)} MB · ${f.signature}</div>`).join('')}
+      </div>
+      <div class="section-t">已知缺口</div>
+      <ul class="warn">${(a.gaps||[]).map(g => `<li>${g}</li>`).join('')}</ul>
+      <div class="section-t">真实阻塞</div>
+      <ul class="warn">${(a.blockers||[]).map(b => `<li>${b}</li>`).join('')}</ul>
+    </div>`).join('');
+}).catch(e => {
+  document.getElementById('meta').textContent =
+    '需要通过 HTTP 打开（file:// 无法读取注册表）。在项目根执行： npx serve . 然后访问 /GameAssets/Previews/';
+});
+</script>
+</body>
+</html>

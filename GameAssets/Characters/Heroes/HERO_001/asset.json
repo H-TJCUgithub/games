@@ -1,0 +1,61 @@
+{
+  "id": "HERO_001",
+  "name": "重甲刀盾将军",
+  "type": "character.hero",
+  "version": "0.1.0",
+  "status": "生产中",
+  "qualityTier": "程序化中模（proxy-midpoly）",
+  "createdAt": "2026-12-18",
+  "source": "原创，Blender 5.3.1 Python 程序化生成",
+  "license": "项目自有资产",
+  "files": {
+    "engine": "HERO_001.glb",
+    "fbx": "HERO_001.fbx",
+    "source": "../../../SourceFiles/HERO_001/HERO_001_stage1.blend"
+  },
+  "tech": {
+    "units": "米",
+    "upAxis": "Z（Blender）→ Y（glTF）",
+    "facing": "-Y（Blender）",
+    "heightMeters": 1.87,
+    "triangles": 20148,
+    "objects": 6,
+    "materials": ["MAT_iron", "MAT_steel", "MAT_leather", "MAT_cloth", "MAT_skin", "MAT_wood", "MAT_bronze"],
+    "textureSets": ["M_iron_lamellar", "M_steel_blade", "M_leather", "M_cloth", "M_skin", "M_wood", "M_bronze"],
+    "pbr": ["albedo", "normal", "roughness", "metallic", "ao"]
+  },
+  "contents": [
+    "人体网格（Skin 修改器 + 细分，真实比例 1.87m）",
+    "札甲胸甲：16 列 × 6 行叠瓦甲片 + 贴身甲壳",
+    "肩吞兽首 + 三层叠压肩甲（左右）",
+    "甲裙 24 条垂片 + 皮带铜扣",
+    "护腕 / 护胫 / 铁靴 / 衣袖 / 皮护臂",
+    "盔体 + 盔檐 + 双层顿项 + 铁冠红缨",
+    "环首直刀（刀身 / 护手 / 缠柄 / 环首）",
+    "蒙皮圆盾（木质盾面 + 铁缘 + 铜泡 + 12 枚盾钉）"
+  ],
+  "previews": [
+    "../../../Previews/HERO_001/HERO_001_front.png",
+    "../../../Previews/HERO_001/HERO_001_side.png",
+    "../../../Previews/HERO_001/HERO_001_back.png",
+    "../../../Previews/HERO_001/HERO_001_three_quarter.png"
+  ],
+  "validated": {
+    "glbImport": "待验证",
+    "renderPreview": "通过",
+    "textureComplete": "通过"
+  },
+  "gaps": [
+    "未绑定骨骼，无动画（阶段二待做）",
+    "面部为几何占位，未达到写实五官标准",
+    "肩三角区仍有裸皮接缝",
+    "甲片造型为直条，未表现真实札甲编缀结构",
+    "腿部与躯干比例需再校正",
+    "无 LOD0/1/2 分级",
+    "无碰撞体代理"
+  ],
+  "blockers": [
+    "本机无雕刻工作流（ZBrush/Blender 雕刻需人工），程序化脚本无法达到写实面部与布料褶皱",
+    "若需写实级角色，需接入 3D 生成服务（Meshy/Tripo/混元3D）或人工建模，二者均需凭证或人力"
+  ]
+}
